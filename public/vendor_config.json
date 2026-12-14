@@ -1,0 +1,1106 @@
+{
+  "UltraLife": {
+    "status": "not_applied",
+    "site_url": "https://ultralifepeptides.com",
+    "tracking_type": null,
+    "affiliate_link_base": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Cold-pack shipping only (overnight/2-day air). Tiered by order size: $50 (small) to $110 (251+ peptides). 1-2 day processing.",
+    "shipping_payment_researched": "2026-08-16"
+  },
+  "Core Peptides": {
+    "status": "not_applied",
+    "site_url": "https://www.corepeptides.com",
+    "tracking_type": null,
+    "affiliate_link_base": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Credit cards",
+      "Venmo",
+      "Zelle",
+      "CashApp"
+    ],
+    "payment_note": "No bank transfer.",
+    "shipping_info": "Free over $200. Flat rate ~$9.25-9.95 standard, or $49-49.95 overnight/priority.",
+    "shipping_payment_researched": "2026-08-16"
+  },
+  "Southern Aminos": {
+    "status": "not_applied",
+    "site_url": "https://southernaminos.com",
+    "tracking_type": null,
+    "affiliate_link_base": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Major credit cards",
+      "ACH bank transfer",
+      "USDC crypto (where available)"
+    ],
+    "shipping_info": "Free FedEx/USPS expedited shipping over $150.",
+    "shipping_payment_researched": "2026-08-16"
+  },
+  "Purity Peptides": {
+    "status": "not_applied",
+    "hidden": true,
+    "site_url": "https://puritypeptides.is",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Ships to US and Canada only, no international. 1-2 day processing, then 5-10 days regular or 2-4 days express.",
+    "shipping_payment_researched": "2026-08-16"
+  },
+  "Royal Peptides": {
+    "status": "approved",
+    "site_url": "https://royal-peptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://royal-peptides.com/?ref=discount",
+    "promo_code": null,
+    "payment_methods": [
+      "Zelle",
+      "Chime",
+      "Wise",
+      "Cryptocurrency",
+      "PayPal (Friends & Family, B2B only)"
+    ],
+    "payment_note": "No credit cards accepted.",
+    "shipping_info": "2-5 business days via UPS from California. Exact cost not published.",
+    "shipping_payment_researched": "2026-08-16",
+    "affiliate_path_suffix": null
+  },
+  "BioIntegrity Research": {
+    "status": "approved",
+    "site_url": "https://biointegrityresearch.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://biointegrityresearch.com/?ref=DISCOUNT",
+    "promo_code": "DISCOUNT",
+    "payment_methods": null,
+    "shipping_info": "Calculated at checkout by weight/destination; cold-chain packaging included free. 2-3 day processing, ships via USPS/UPS/FedEx.",
+    "shipping_payment_researched": "2026-08-16",
+    "code_discount_pct": 10
+  },
+  "Licensed Peptides": {
+    "status": "approved",
+    "site_url": "https://licensedpeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://licensedpeptides.com/ref/Discountpeptides/",
+    "promo_code": "Affiliate5",
+    "code_discount_pct": 5
+  },
+  "Alpha Peptides": {
+    "status": "approved",
+    "site_url": "https://alpha-peptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://alpha-peptides.com/aff/863/",
+    "promo_code": "DISCOUNT",
+    "affiliate_path_suffix": "aff/863/",
+    "code_discount_pct": 10
+  },
+  "Midwest Peptide": {
+    "status": "approved",
+    "site_url": "https://midwestpeptide.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://midwestpeptide.com/?ref=DISCOUNT",
+    "promo_code": "DISCOUNT",
+    "code_discount_pct": 10
+  },
+  "American Peptides": {
+    "status": "approved",
+    "site_url": "https://www.americanpeptides.us",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://www.americanpeptides.us?bg_ref=jcLXZhD8Nk",
+    "promo_code": null,
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Discover",
+      "ACH / wire",
+      "Cryptocurrency (BTC, ETH, USDT)"
+    ],
+    "payment_note": null,
+    "shipping_info": "Free shipping on orders $300+. Typically dispatched within 24\u201348 business hours; choose Standard or Expedited at checkout.",
+    "shipping_payment_researched": "2026-09-15"
+  },
+  "Offline Peptides": {
+    "status": "approved",
+    "site_url": "https://offlinepeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://offlinepeptides.com/?ref=discountspeptides@gmail.com",
+    "promo_code": "DISCOUNTS10",
+    "code_disclosure": "I earn a commission when you use my code. For laboratory research use only. Not for human consumption.",
+    "payment_methods": [
+      "Major digital payment platforms / standard online processors (availability at checkout)",
+      "PayPal (front-end fingerprint)",
+      "Square (front-end fingerprint)",
+      "Stripe (front-end fingerprint)"
+    ],
+    "payment_note": "Charges appear on statements as OFFLINEPEPTIDES.COM.",
+    "shipping_info": "US only; typically 1\u20132 business days processing with tracking. Free Priority Shipping on orders over $250. Delivery estimates not guaranteed.",
+    "shipping_payment_researched": "2026-09-15",
+    "affiliate_path_suffix": null,
+    "code_discount_pct": 10
+  },
+  "Orbitrex Peptide": {
+    "status": "approved",
+    "site_url": "https://orbitrexpeptide.is",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://orbitrexpeptide.is/?ref=DISCOUNTS",
+    "promo_code": "DISCOUNTS",
+    "code_discount_pct": 10
+  },
+  "AFA Biosciences": {
+    "status": "approved",
+    "site_url": "https://afabiosciences.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://afabiosciences.com/?ref=discounts-peptides",
+    "promo_code": "DISCOUNT",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Card",
+      "Wire transfer",
+      "Crypto"
+    ],
+    "payment_note": "Wire and crypto orders ship once funds have cleared.",
+    "shipping_info": "US only (incl. Puerto Rico, Guam, U.S. Virgin Islands); tracked courier, typically 2\u20135 business days. Card orders: flat $15 shipping, free from $500. Orders by 2 PM ET on business days ship same day.",
+    "shipping_payment_researched": "2026-10-11",
+    "affiliate_path_suffix": null,
+    "code_discount_pct": 20
+  },
+  "Synthrolab": {
+    "status": "approved",
+    "site_url": "https://synthrolab.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://synthrolab.com/?ref=qifabkai",
+    "affiliate_path_suffix": null,
+    "promo_code": "discountpeptide",
+    "payment_methods": [
+      "Credit/debit cards (statement shows a different billing name)",
+      "Zelle / bank transfer",
+      "Bitcoin"
+    ],
+    "shipping_info": "Ships within the US and Australia. US: $7 standard, $10 express, free over $150 USD. Same-day dispatch; typical delivery 2-3 days. Optional $10 shipping protection.",
+    "shipping_payment_researched": "2026-10-14",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 10
+  },
+  "Lumera Labs": {
+    "status": "approved",
+    "site_url": "https://mylumeralabs.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://mylumeralabs.com/?ref=prnqjehm",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "PayPal",
+      "Bitcoin"
+    ],
+    "shipping_info": "Free shipping on US orders $75+. Same-day dispatch before 2 PM on business days; USPS Priority or UPS 2-Day (2-4 business days), FedEx Overnight available. Also ships to Canada, UK and select European countries via DHL Express.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Aero Peptides": {
+    "status": "approved",
+    "site_url": "https://aeropeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://aeropeptides.com/?ref=vdtphiqc",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Ships to all 50 US states; international case-by-case (contact first). Free US shipping over $150 via USPS Priority; otherwise calculated at checkout. Orders before 12:00 PM ET on business days typically ship same day. USPS Priority (1-3 days), Priority Express, or UPS Ground.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Research Peptides Lab": {
+    "status": "approved",
+    "site_url": "https://researchpeptideslab.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://researchpeptideslab.com/?ref=discount",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Credit card",
+      "Apple Pay",
+      "Google Pay",
+      "Cash App",
+      "Zelle"
+    ],
+    "shipping_info": "Ships within the US only. Standard $9.99 (USPS Priority, 3-5 business days), free on orders $150+; Expedited $24.99 (USPS Priority Mail Express, 2 business days). Orders before 2:00 PM ET on business days typically ship same day.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Endura Peptides": {
+    "status": "approved",
+    "site_url": "https://endurapeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://endurapeptides.com/?ref=sytjgnca",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Credit card (no Mastercard)",
+      "Apple Pay",
+      "Google Pay",
+      "Venmo",
+      "Zelle"
+    ],
+    "shipping_info": "Ships within the US. Standard $10 (3-5 business days) or Priority $15 (2-3 business days); free Priority on US orders over $250. Alaska/Hawaii higher. Orders by 1:00 PM PT on business days ship same day.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Crownwell Research": {
+    "status": "approved",
+    "site_url": "https://crownwellresearch.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://crownwellresearch.com/afref/a169/",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Ships within the US only. Standard (3-5 business days), Expedited (2 business days) and Overnight options at checkout; costs shown at checkout. Orders before 2:00 PM ET typically dispatch same day. All sales final.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Vertex Labs": {
+    "status": "approved",
+    "site_url": "https://vertexpeptideslab.org",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://vertexpeptideslab.org/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Ships across the USA and Puerto Rico via UPS. Free UPS Ground on orders $150+, free UPS 2nd Day Air on $250+, free UPS Next Day Air on $600+. All shipments insured.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "True Peptides": {
+    "status": "approved",
+    "site_url": "https://true-peptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://true-peptides.com/?ref=discount",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Credit/debit card",
+      "Zelle",
+      "Crypto"
+    ],
+    "shipping_info": "Ships within the US only. Free USPS Ground Advantage (3-5 business days) on orders $150+ before tax; faster methods at checkout. Orders typically ship within 1-3 business days.",
+    "shipping_payment_researched": "2026-10-14"
+  },
+  "Peptide Express": {
+    "status": "approved",
+    "site_url": "https://peptide.express",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://peptide.express/p/discountpept",
+    "affiliate_path_suffix": null,
+    "promo_code": "discountpept",
+    "payment_methods": [
+      "Credit/debit card (Stripe)",
+      "Crypto",
+      "Venmo"
+    ],
+    "shipping_info": "Ships within the US only (all 50 states) via USPS Priority Mail. Free standard shipping on orders over $150; flat-rate USPS Priority below that. Same-day dispatch on business days for orders before 2 PM ET. All sales final once shipped.",
+    "shipping_payment_researched": "2026-10-14",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 10
+  },
+  "Apex Peptides": {
+    "status": "approved",
+    "site_url": "https://apexpeptideslab.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://cms.apexpeptideslab.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Free standard US shipping (2-5 business days); orders before 12 PM ET ship same day. Expedited next-day and 2-day options at checkout. No card payments on international orders.",
+    "shipping_payment_researched": "2026-10-15"
+  },
+  "US Peptide Labs": {
+    "status": "approved",
+    "site_url": "https://uspeptidelabs.co",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://uspeptidelabs.co/?ref=DISCOUNTPEPTIDES",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPEPTIDE",
+    "payment_methods": null,
+    "shipping_info": "Ships from the US with tracked delivery. Free shipping on orders $70+. Orders before the business-day cutoff are typically prepared same day.",
+    "shipping_payment_researched": "2026-10-15",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use."
+  },
+  "Vector E Lab": {
+    "status": "approved",
+    "site_url": "https://app.vectorelab.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://app.vectorelab.com/?ref=DISCOU2836",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Free shipping may be available on eligible orders over $150, subject to checkout conditions. Delivery times and carrier services vary by location.",
+    "shipping_payment_researched": "2026-10-15"
+  },
+  "Quality Peptide USA": {
+    "status": "approved",
+    "site_url": "https://qualitypeptideusa.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://qualitypeptideusa.com/?ref=W3TQAJ55",
+    "affiliate_path_suffix": null,
+    "promo_code": "W3TQAJ55",
+    "payment_methods": [
+      "Credit card",
+      "ACH bank transfer",
+      "Cash App",
+      "Venmo"
+    ],
+    "payment_note": null,
+    "shipping_info": "US only (no NY, MA or CT). $15 flat under $300; free at $300+. Orders before 2PM EST ship same business day; tracked 2\u20133 business days.",
+    "shipping_payment_researched": "2026-10-15",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 20
+  },
+  "Peptide Titans": {
+    "status": "approved",
+    "site_url": "https://peptidetitans.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://peptidetitans.com/ref/discountpeptides/",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Ships from the USA with discreet, tracked delivery; shipping methods and costs are shown at checkout. Orders are typically processed within 24 hours of payment confirmation.",
+    "shipping_payment_researched": "2026-10-16"
+  },
+  "Formal Peptides": {
+    "status": "approved",
+    "site_url": "https://formalpeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://formalpeptides.com/ref/14/",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Credit cards (Visa, Mastercard, Amex via Stripe)"
+    ],
+    "payment_note": null,
+    "shipping_info": "US only. Free shipping over $150; otherwise rates are calculated at checkout. Orders before 2PM EST (Mon-Fri) are usually processed the same business day. Tracked domestic shipping.",
+    "shipping_payment_researched": "2026-10-17"
+  },
+  "BioLabs Peptides": {
+    "status": "approved",
+    "site_url": "https://biolabspeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://www.biolabspeptides.com/?ref=jlptkfov",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "payment_note": null,
+    "shipping_info": "US only (no international). UPS Expedited (3\u20135 business days) $15; UPS Air Expedited (1\u20132 business days) $49.99; free shipping on orders of $250+. Orders processed on business days.",
+    "shipping_payment_researched": "2026-10-17"
+  },
+  "Ride the Tide Peptides": {
+    "status": "approved",
+    "site_url": "https://www.ridethetidepeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://www.ridethetidepeptides.com/?ref=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Major credit cards (Visa, Mastercard, American Express, Discover)"
+    ],
+    "payment_note": "Other methods may be shown at checkout. Charges appear as RIDETHETIDE or RIDE THE TIDE PEPTIDES.",
+    "shipping_info": "US only (no international). Standard shipping $12 flat; free on orders $199+. Orders processed within 1\u20132 business days; delivery typically 3\u20137 business days via USPS, UPS or FedEx, with tracking.",
+    "shipping_payment_researched": "2026-10-18",
+    "code_discount_pct": 15
+  },
+  "Zeptix Labs": {
+    "status": "approved",
+    "site_url": "https://zeptixlabs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://zeptixlabs.com/?ref=WQ4ZFYPW",
+    "affiliate_path_suffix": null,
+    "promo_code": "WQ4ZFYPW",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Apple Pay",
+      "Visa",
+      "Mastercard",
+      "American Express"
+    ],
+    "payment_note": null,
+    "shipping_info": "Ships to all 50 US states. Standard shipping $12 flat; free on orders of $200 or more (after discounts). Orders before 6:00 PM ET on business days typically ship the same day, with tracking.",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "True Research Labs": {
+    "status": "approved",
+    "site_url": "https://trueresearchlabs.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://trueresearchlabs.com/?ref=xucyujzb",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "payment_note": null,
+    "shipping_info": "Orders ship the same or next business day (excluding Sundays and public holidays) with tracking; 2-day FedEx advertised. Shipping cost is calculated at checkout; free shipping and free bacteriostatic water on orders over $250. Also ships internationally where permitted.",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "Olympus Peptide Labs": {
+    "status": "approved",
+    "site_url": "https://olympuspeptidelabs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://olympuspeptidelabs.com/ref/discount-peptides",
+    "affiliate_path_suffix": null,
+    "promo_code": "REF-DISCOUNT-R72A",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Credit card",
+      "Debit card"
+    ],
+    "payment_note": "Charged in USD at checkout via a third-party card processor.",
+    "shipping_info": "US shipping $15 flat; free on orders of $100 or more. Orders are processed within 1-2 business days, with tracking.",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "Elev-8 Labs": {
+    "status": "approved",
+    "site_url": "https://elev-8labs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://elev-8labs.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Credit card",
+      "Debit card",
+      "Apple Pay"
+    ],
+    "payment_note": null,
+    "shipping_info": "Ships to all 50 US states. 2-3 day Priority $9.99 (free on orders of $150+) or Overnight $34.99. Orders before 3 PM ET ship the same day, with tracking. Also ships internationally to select countries.",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "Veratis Bio": {
+    "status": "approved",
+    "site_url": "https://veratisbio.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://veratisbio.com/r/DISCOUNTPEPTIDES",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPEPTIDES",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Credit card",
+      "Debit card",
+      "Venmo",
+      "Zelle",
+      "USDC",
+      "Bitcoin"
+    ],
+    "payment_note": "Prices in USD; crypto amounts are locked at the checkout rate. Venmo and Zelle orders release after manual verification.",
+    "shipping_info": "Continental US (lower 48) only. $15 flat; free on orders of $150 or more. Orders by 2:00 PM ET on business days ship the same day, about 2-day delivery (UPS 2nd Day Air or Ground).",
+    "shipping_payment_researched": "2026-10-18",
+    "code_discount_pct": 15
+  },
+  "Stealth Research Labs": {
+    "status": "approved",
+    "site_url": "https://stealthresearchlabs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://stealthresearchlabs.com/shop/?srl_ref=DISCOUNTPEPTIDES",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPEPTIDES",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Zelle",
+      "Venmo",
+      "Cash App"
+    ],
+    "payment_note": "Prices in USD.",
+    "shipping_info": "Ships from Dallas, Texas. USPS Priority Mail $9.99, free on qualifying U.S. orders of $200 or more; paid FedEx 2Day and Overnight upgrades available. Orders before 2 PM ET on business days ship the same day after payment verification. International shipping by quote.",
+    "shipping_payment_researched": "2026-10-19"
+  },
+  "Alpine Peptide": {
+    "status": "approved",
+    "site_url": "https://alpinepeptide.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://alpinepeptide.com/?aff=discounts",
+    "affiliate_path_suffix": null,
+    "promo_code": "discounts15",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "Discover",
+      "American Express",
+      "PayPal",
+      "Venmo",
+      "ACH / eCheck"
+    ],
+    "payment_note": null,
+    "shipping_info": "Free UPS 2-Day Air on orders containing research compounds ($6 UPS Ground for orders without compounds; Hawaii $30 flat). Orders before 4:00 PM MT ship the same day. Some international delivery (1-3 weeks).",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "Prism Labs": {
+    "status": "approved",
+    "site_url": "https://www.prismlabs.store",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://prismlabs.store/?promo=DISCOUNTPEPT",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPEPT",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Credit card",
+      "Debit card",
+      "Apple Pay",
+      "Google Pay"
+    ],
+    "payment_note": "Other Stripe options (e.g. Amazon Pay, Link) may be shown at checkout.",
+    "shipping_info": "US addresses only. UPS Ground $8.99 (free on orders over $125) or UPS 2nd Day Air $14.99. Orders before 4:30 PM CT ship the same day, 7 days a week, with tracking.",
+    "shipping_payment_researched": "2026-10-18"
+  },
+  "Echo Peptides": {
+    "status": "approved",
+    "site_url": "https://echopeptides.co",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://echopeptides.co/r/DISCOUNT",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNT",
+    "code_discount_pct": 15,
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Card"
+    ],
+    "payment_note": "Prices in USD.",
+    "shipping_info": "US shipping. Ground $10, Priority $15; free on US orders of $200 or more. Orders ship within 24-48 business hours (Mon-Fri), with tracking.",
+    "shipping_payment_researched": "2026-10-20"
+  },
+  "Axovera Labs": {
+    "status": "approved",
+    "site_url": "https://axoveralabs.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://axoveralabs.com/ref/DISCOUNTS/",
+    "affiliate_path_suffix": "ref/DISCOUNTS/",
+    "promo_code": null,
+    "payment_methods": [
+      "Visa",
+      "Discover",
+      "American Express",
+      "Bank payment"
+    ],
+    "payment_note": "Prices in USD.",
+    "shipping_info": "Ships from the USA. Free shipping on orders over $200; otherwise shipping is calculated at checkout. Orders before 1 PM ET on business days ship the same day, otherwise the next business day; about 2-day delivery.",
+    "shipping_payment_researched": "2026-10-20"
+  },
+  "Aura Research": {
+    "status": "approved",
+    "site_url": "https://tryauraresearch.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://tryauraresearch.com/?ref=DISCOUNTPE",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPE",
+    "code_discount_pct": 10,
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Visa",
+      "American Express"
+    ],
+    "payment_note": "Prices in USD.",
+    "shipping_info": "US shipping $9.99; free on orders over $200. Orders before 2 PM PT ship the same day. USPS (2-5 business days), UPS/FedEx expedited (2-3 business days) and overnight where available; P.O. Box and APO/FPO via USPS only. Optional paid shipping protection.",
+    "shipping_payment_researched": "2026-10-20"
+  },
+  "Helion Research": {
+    "status": "approved",
+    "site_url": "https://helionresearchusa.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://helionresearchusa.com/?ref=discountpeptides",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTPEPTIDES",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "Zelle",
+      "Venmo",
+      "Bitcoin",
+      "Ethereum",
+      "USDC"
+    ],
+    "payment_note": "Prices in USD. Zelle and crypto take 5% off the order total; cards are charged at the standard price.",
+    "shipping_info": "U.S. domestic shipping only. USPS Priority $9.99, free on orders of $250 or more. Orders by 2 PM PT on business days ship the same day once payment clears, with tracking.",
+    "shipping_payment_researched": "2026-10-21",
+    "code_discount_pct": 20,
+    "extra_links": [
+      {
+        "label": "Lab reports (COA)",
+        "url": "https://helionresearchusa.com/coa.html?ref=DISCOUNTPEPTIDES"
+      },
+      {
+        "label": "Shop",
+        "url": "https://helionresearchusa.com/shop.html?ref=DISCOUNTPEPTIDES"
+      }
+    ]
+  },
+  "MsAmino": {
+    "status": "approved",
+    "site_url": "https://msamino.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://msamino.com?ref=VKHL8XEX",
+    "affiliate_path_suffix": null,
+    "promo_code": "VKHL8XEX",
+    "payment_methods": [
+      "Visa",
+      "American Express",
+      "Discover"
+    ],
+    "payment_note": "Prices in USD. Card logos (Visa, Amex, Discover) shown on the site; our code VKHL8XEX gives 20% off the first order only.",
+    "shipping_info": "U.S. shipping only. USPS Priority, flat $9.99, free on orders of $200 or more after discounts. Orders before 2 PM ET on business days ship the same day.",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 20
+  },
+  "JD BioWorks": {
+    "status": "approved",
+    "site_url": "https://jdbioworks.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://jdbioworks.com/r/discount-peptides/",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNT",
+    "payment_methods": [
+      "Zelle",
+      "Pay by Bank"
+    ],
+    "payment_note": "Prices in USD. Zelle or Pay by Bank (ACH) only; Zelle orders must be paid within 24 hours. Our code DISCOUNT gives an extra 5% off eligible products (not the JD-2TR 10mg special, and not the November NAD+ 500mg special at $39.95) and can't be combined with another coupon.",
+    "shipping_info": "U.S. shipping only (no P.O. boxes). FedEx 2Day free on every eligible U.S. order, no minimum. Most verified, in-stock orders ship the same or next business day.",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 5
+  },
+  "Ares Research": {
+    "status": "approved",
+    "site_url": "https://aresresearchlab.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://aresresearchlab.com/?ref=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Credit Card",
+      "Crypto",
+      "Zelle",
+      "Cash App",
+      "Venmo"
+    ],
+    "payment_note": "Prices in USD. Card orders pay a flat $9.99 U.S. shipping; crypto, Zelle, Cash App and Venmo orders ship free. The customer discount our code DISCOUNTS gives is not yet confirmed.",
+    "shipping_info": "U.S. shipping only (no Canada or international). Free U.S. shipping on crypto, Zelle, Cash App and Venmo orders; card orders $9.99 flat. Paid orders before 3 PM ET on business days ship the same day via USPS Ground Advantage.",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": null
+  },
+  "Direct Research Supply": {
+    "status": "approved",
+    "site_url": "https://directresearchsupply.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://directresearchsupply.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Credit Card",
+      "Apple Pay",
+      "Google Pay",
+      "Crypto"
+    ],
+    "payment_note": "Prices in USD and are for 10-vial kits. Card, Apple Pay and Google Pay go through Stripe; crypto through PayRam. You need an account (confirmed email, 18+) to buy. Code DISCOUNTS gives 5% off eligible products; BAC water and acetic acid are excluded.",
+    "shipping_info": "U.S. shipping is $30 flat, free on orders over $350. International shipping is $80 from an international warehouse.",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission from purchases made using my DRS code. Research use only. Not for human consumption.",
+    "code_discount_pct": 5
+  },
+  "Backroad Aminos": {
+    "status": "approved",
+    "site_url": "https://backroadaminos.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://backroadaminos.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": null,
+    "payment_note": "Prices in USD. The customer discount our code DISCOUNTS gives is not yet confirmed.",
+    "shipping_info": "Free shipping on orders over $200 (site banner).",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": null
+  },
+  "Sparta Labs": {
+    "status": "approved",
+    "partner_label": "Affiliate",
+    "site_url": "https://spartalabs.net",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://spartalabs.net/us/store?aff=SL75DZEV",
+    "affiliate_path_suffix": null,
+    "promo_code": "SL75DZEV",
+    "payment_methods": [
+      "Credit Card",
+      "Crypto"
+    ],
+    "payment_note": "Prices in USD (U.S. store only). Card checkout (Visa, Mastercard, Amex, Discover); the site also lists wallet and crypto payments. The customer discount our code SL75DZEV gives is not yet confirmed.",
+    "shipping_info": "Ships within the U.S. only. Standard shipping is listed at $14.99, with dispatch within 24 hours and 2\u20135 day transit.",
+    "shipping_payment_researched": "2026-10-23",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": null
+  },
+  "Mindful Peptides": {
+    "status": "approved",
+    "site_url": "https://mindfulpeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://mindfulpeptides.com/?ref=43",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "payment_note": "Prices in USD. The site lists encrypted card checkout; payment methods were not confirmed beyond that.",
+    "shipping_info": "Ships within the USA. Free shipping on every order; tracked, 1\u20132 day processing (per mindfulpeptides.com).",
+    "shipping_payment_researched": "2026-10-28",
+    "code_discount_pct": null
+  },
+  "Certa Peptides": {
+    "status": "approved",
+    "site_url": "https://certapeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://certapeptides.com/?ref=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Visa",
+      "SEPA bank transfer"
+    ],
+    "payment_note": "Prices in euros (EUR), shown as listed by the vendor; not converted and not compared with USD prices. EU store operated by CERTALAB S.R.L., Romania.",
+    "shipping_info": "Ships from Romania to 26 EU countries plus Switzerland and the UK; no U.S. shipping listed. Free shipping over EUR 200. Import duties outside the EU are paid by the recipient.",
+    "shipping_payment_researched": "2026-10-28",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 10,
+    "currency": "EUR",
+    "ships_to": "EU,CH,GB",
+    "ships_to_label": "Ships to EU, Switzerland & UK only \u2014 not the US"
+  },
+  "PrymaLab": {
+    "status": "approved",
+    "site_url": "https://prymalab.net",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://prymalab.net/?ref=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "Discover",
+      "Zelle",
+      "Cash App",
+      "Crypto"
+    ],
+    "payment_note": "Prices listed in USD (one-time single-vial price). Per the vendor's FAQ, card payments (Visa, Mastercard, Discover; orders up to $1,000) are processed in Mexican pesos (MXN), so your bank converts the amount and may add a foreign-transaction fee. Pay by Bank, Zelle, Cash App and crypto are also listed.",
+    "shipping_info": "Ships from Ashland, Kentucky by USPS with tracking; same-day processing on weekday orders before 12 PM ET. Free U.S. shipping over $100 and free worldwide shipping over $200; international duties are paid by the recipient.",
+    "shipping_payment_researched": "2026-10-29",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "Blackline Scientific": {
+    "status": "approved",
+    "site_url": "https://blacklinescientific.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://blacklinescientific.com/?ref=discount",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNT",
+    "payment_methods": [
+      "PayPal",
+      "Venmo",
+      "Zelle",
+      "Cash App",
+      "Bitcoin"
+    ],
+    "payment_note": "Card payments go through PayPal; the site says direct credit card checkout is coming soon. Prices in USD (single-vial price).",
+    "shipping_info": "Ships from Austin, Texas in 3\u20135 business days. $15 flat shipping; free over $350.",
+    "shipping_payment_researched": "2026-10-29",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "Elytra Labs": {
+    "status": "approved",
+    "site_url": "https://elytralabs.shop",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://elytralabs.shop?aff=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Card",
+      "Zelle",
+      "Venmo",
+      "Crypto"
+    ],
+    "payment_note": "Prices in USD (single-vial price on the US store, elytralabs.shop). The site's 'Switch to Canada' link goes to a separate Canadian store. Crypto accepted: BTC, ETH, LTC, USDT, SOL.",
+    "shipping_info": "Ships within the United States only (no international shipping). Same-day dispatch on business-day orders before 3 PM ET; 2\u20135 business days to the lower 48. $9.95 flat under $150; free shipping at $150+.",
+    "shipping_payment_researched": "2026-10-29",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "AminoVault": {
+    "status": "approved",
+    "site_url": "https://aminovault.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://aminovault.com/crew/126/",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "payment_note": "Prices in USD, shown with the site's automatic 15% off already applied (more off at 6+ or 8+ vials). Payment methods are shown only at checkout and were not confirmed.",
+    "shipping_info": "Free FedEx (with optional shipping protection) or USPS Priority shipping on every order; orders processed in 1\u20132 business days (per aminovault.com).",
+    "shipping_payment_researched": "2026-10-29",
+    "code_discount_pct": null
+  },
+  "BioLongevity Labs": {
+    "status": "approved",
+    "site_url": "https://biolongevitylabs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://go.biolongevitylabs.com/aff_c?offer_id=1&aff_id=2823",
+    "affiliate_path_suffix": null,
+    "affiliate_link_style": "base",
+    "promo_code": "DISCOUNT",
+    "payment_methods": [
+      "Card"
+    ],
+    "payment_note": "Prices in USD; list (regular) single-vial prices shown. Checkout accepts all major credit cards. The site runs frequent storewide sales, so the price at checkout may be lower than shown.",
+    "shipping_info": "Free shipping on orders over $400. USPS Priority / FedEx options; orders before noon PT usually ship the same business day; domestic delivery 3\u20135 business days. Ships to a limited list of countries (e.g. Canada). Returns not accepted.",
+    "shipping_payment_researched": "2026-10-29",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 15
+  },
+  "Ascension Peptides": {
+    "status": "approved",
+    "site_url": "https://ascensionpeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://ascensionpeptides.link/Discountspeptides",
+    "affiliate_link_style": "base",
+    "affiliate_path_suffix": null,
+    "promo_code": "Discountspeptides",
+    "payment_methods": [
+      "Card",
+      "ACH bank draft"
+    ],
+    "payment_note": "Prices in USD. The Shipping Policies page lists Visa or ACH bank draft; the Terms list Visa or Mastercard. Listed prices are the single-vial price shown on each product page (most pages show a struck-through higher price).",
+    "shipping_info": "Ships within the United States only. $15 flat rate on domestic orders. Orders before 2 PM Central usually ship the same business day; allow 2\u20135 business days via UPS or USPS. All sales are final.",
+    "shipping_payment_researched": "2026-10-29",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 50
+  },
+  "Unyx Peptides": {
+    "status": "approved",
+    "site_url": "https://unyxpeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://unyxpeptides.com/ref/235/",
+    "affiliate_path_suffix": null,
+    "affiliate_link_style": "base",
+    "promo_code": "DISCOUNTSP10",
+    "payment_methods": [
+      "Card"
+    ],
+    "payment_note": "Prices in USD (one-time single-vial price; the site also offers subscriptions). The FAQ lists all major credit cards. Every page sits behind a 21+ researcher-verification gate.",
+    "shipping_info": "USPS Priority Mail; flat $20 shipping, free over $200. Orders verified before 12 PM MST ship the same business day (per the site's FAQ).",
+    "shipping_payment_researched": "2026-10-30",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "Optimum ReGen Peptides": {
+    "status": "approved",
+    "site_url": "https://www.optimumregenpeptides.com",
+    "tracking_type": "link",
+    "affiliate_link_base": "https://www.optimumregenpeptides.com/a/discount-peptides",
+    "affiliate_path_suffix": null,
+    "promo_code": null,
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Discover",
+      "Apple Pay",
+      "Google Pay",
+      "Klarna"
+    ],
+    "payment_note": "Prices in USD, shown with the store's Halloween sitewide sale (up to 31% off, listed as ending 1 Nov 2026); no code needed. Per the FAQ: cards, Apple Pay, Google Pay, Klarna and most bank accounts at checkout.",
+    "shipping_info": "U.S. shipping only. Every order ships 2-Day Priority Air with tracking; shipping cost is calculated at checkout (per the site's FAQ and shipping policy).",
+    "shipping_payment_researched": "2026-10-31",
+    "code_discount_pct": null
+  },
+  "PepMarket": {
+    "status": "approved",
+    "site_url": "https://www.pepmarket.net",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://www.pepmarket.net/r/HTTPSDISCOUNTSPE",
+    "affiliate_path_suffix": null,
+    "affiliate_link_style": "base",
+    "promo_code": "HTTPSDISCOUNTSPE",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Discover",
+      "Zelle",
+      "Cryptocurrency"
+    ],
+    "payment_note": "Prices in USD, before shipping and tax (per the Terms). The site shows up to 7.5% off for paying by Zelle, Cash App or cryptocurrency, which is not included in the listed prices. Our code gives 15% off.",
+    "shipping_info": "U.S. shipping only. Ships lab-sealed by standard discreet courier with tracking; most orders arrive in 2-4 business days (per the FAQ). Shipping cost is added at checkout.",
+    "shipping_payment_researched": "2026-11-05",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 15
+  },
+  "Voltera Sciences": {
+    "status": "approved",
+    "site_url": "https://volterasciences.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://volterasciences.com/ref/112/",
+    "affiliate_path_suffix": null,
+    "affiliate_link_style": "base",
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Credit cards",
+      "Zelle",
+      "Venmo"
+    ],
+    "payment_note": "Prices in USD. Listed prices are the signed-in selling prices captured on 2026-11-06; many pages also show a higher struck-through price, which is not stored. Code DISCOUNTS is 10% and the vendor says it stacks with sitewide promotions, so that 10% is not already taken off these prices. Homepage payment icons show cards, Zelle and Venmo. A sales reward also mentions Cash App. The catalog requires sign-in and a 21+ / research-use attestation.",
+    "shipping_info": "US orders. Free ground shipping on qualifying orders after discounts; faster options are priced at checkout. Eligible orders can be processed the same day. The public FAQ and the shipping policy disagree on the free-shipping cutoff, so no dollar cutoff is listed here.",
+    "shipping_payment_researched": "2026-11-06",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 10
+  },
+  "Peptixa Labs": {
+    "status": "approved",
+    "site_url": "https://peptixalabs.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://peptixalabs.com/?ic=DISCOUNTP",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTP",
+    "payment_methods": null,
+    "payment_note": "Prices in USD. Listed prices are the selling prices shown on 2026-11-08. Each of those pages also shows a higher struck-through price, which is not stored. Code DISCOUNTP is 15% off. Whether that code stacks with the displayed sale was not confirmed. The terms say payment goes through a secure third-party processor and do not name the brands. The site asks for a 21+ researcher attestation.",
+    "shipping_info": "Ships to all 50 US states. Flat $15.99 for 2-day delivery. Orders placed before 12:00 PM Eastern on a business day ship the same day; later orders, weekends, and federal holidays ship the next business day.",
+    "shipping_payment_researched": "2026-11-08",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 15
+  },
+  "Dynamite Research Peptides": {
+    "status": "approved",
+    "site_url": "https://www.dynamitepeptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://checkout.dynamitepeptides.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "affiliate_link_style": "base",
+    "promo_code": "DISCOUNTS",
+    "payment_methods": null,
+    "payment_note": "Prices in USD. Listed prices are the BOGO selling prices shown on 2026-11-09; each size also has a higher struck-through price, which is not stored. The public affiliate terms say the code gives 10% off the first order only and cannot be combined with other promotions, so that 10% is not applied on top of these sale prices. The terms say payment methods are whatever checkout displays and do not name them. Buyers must be 21+ and confirm research use.",
+    "shipping_info": "United States only. Processing is typically 1-3 business days (up to 5 in busy periods). Standard delivery is typically 5-8 business days after shipment; the cost is shown at checkout. Expedited options, where offered, are also priced at checkout. Ships in plain outer packaging.",
+    "shipping_payment_researched": "2026-11-09",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": null
+  },
+  "TrustedPeps": {
+    "status": "approved",
+    "site_url": "https://trustedpeps.us",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://trustedpeps.us/?ref=discounts",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": null,
+    "payment_note": "Prices in USD, the single-vial price on 2026-11-10. Code DISCOUNTS is 10% off every order, and the referral link applies it. A separate welcome popup offers 5% off a first order; that is not this code. Quantity breaks (3 vials 5%, 5 vials 7%) and Build-a-Kit (10+ vials, 20% off) are not in these prices. Checkout says all payments are accepted and does not name the brands. Buyers pass a 21+ researcher check.",
+    "shipping_info": "United States. FedEx 2Day. Orders by 2:00 PM Eastern Monday-Friday, or by 8:00 AM Eastern Saturday, normally ship the same day. Free shipping on orders over $200. Later orders, Sundays and carrier holidays ship the next shipping day.",
+    "shipping_payment_researched": "2026-11-10",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 10
+  },
+  "Molequa": {
+    "status": "approved",
+    "site_url": "https://molequa.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://molequa.com/en/",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "Bank transfer"
+    ],
+    "payment_note": "Prices in euros (EUR), shown as listed by the vendor; not converted and not compared with USD prices. EU store operated by IB products s.r.o. Our code DISCOUNTS gives 15% off.",
+    "shipping_info": "Ships from an EU warehouse to EU countries (plus Liechtenstein and Monaco); no U.S. shipping listed. Dispatched within 6 hours, delivery in 1 to 7 days, tracked. Shipping from EUR 3.90; free over EUR 40 or EUR 150 depending on country.",
+    "shipping_payment_researched": "2026-11-19",
+    "code_disclosure": "I earn a commission on purchases made with my code. Research use only. Not for human consumption.",
+    "code_discount_pct": 15,
+    "currency": "EUR",
+    "ships_to": "EU",
+    "ships_to_label": "Ships to EU countries only \u2014 not the US"
+  },
+  "V8 Peptides": {
+    "status": "approved",
+    "site_url": "https://v8peptides.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://v8peptides.com/?ref=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Card (Stripe invoice)",
+      "Zelle",
+      "Cryptocurrency"
+    ],
+    "payment_note": "Prices in USD, before shipping and tax, default size per product on 2026-11-26. Our code DISCOUNTS gives 10% off.",
+    "shipping_info": "United States only, shipped from Florida via USPS Ground ($7.50, 3-5 business days) or USPS Priority ($11.50, 1-3 business days). Orders ship within 1-2 business days of payment, in discreet packaging with tracking.",
+    "shipping_payment_researched": "2026-11-26",
+    "code_disclosure": "I earn a commission on purchases made with my code or link. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "Lyra Vital": {
+    "status": "approved",
+    "site_url": "https://lyravital.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://lyravital.com/?ref=discounts",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Discover",
+      "Zelle"
+    ],
+    "payment_note": "Prices in USD, before shipping and tax, default size per product on 2026-11-28. Our code DISCOUNTS gives 10% off. The site also runs Buy 4, get 1 free, which is not in these prices.",
+    "shipping_info": "United States only, shipped from Orlando, Florida. Standard $12 (free over $200) or Express $29. Orders dispatch within 1 business day of cleared payment (same business day before 2pm Eastern), with tracking.",
+    "shipping_payment_researched": "2026-11-28",
+    "code_disclosure": "I earn a commission on purchases made with my code or link. Research use only. Not for human consumption.",
+    "code_discount_pct": 10
+  },
+  "Pristine Peptide": {
+    "status": "approved",
+    "site_url": "https://pristinepeptide.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://pristinepeptide.com/?coupon=DISCOUNTS",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": null,
+    "payment_note": "Prices in USD, before shipping and tax, default size per product on 2026-11-30. The site does not list its payment methods publicly. Bundle discounts (2 pack 5% off up to 10 pack 20% off) and sitewide sale offers are not in these prices. Our code DISCOUNTS applies through the referral link; the discount amount is not published.",
+    "shipping_info": "United States and U.S. territories only (no international shipping). FedEx 2nd Day Air, free on orders over $200. Same-day dispatch before 2 PM Eastern, shipped from Miami, Florida.",
+    "shipping_payment_researched": "2026-11-30",
+    "code_disclosure": "I earn a commission on purchases made with my code or link. Research use only. Not for human consumption.",
+    "code_discount_pct": null
+  },
+  "Nura Peptide": {
+    "status": "approved",
+    "site_url": "https://nurapeptide.com",
+    "tracking_type": "link_plus_code",
+    "affiliate_link_base": "https://nurapeptide.com/?ref=discountpeptides-b5d52d8c",
+    "affiliate_path_suffix": null,
+    "promo_code": "DISCOUNTS",
+    "payment_methods": null,
+    "payment_note": "Prices in USD, list price before shipping and tax, default size per product on 2026-12-01. Our code DISCOUNTS is 20% off. The site was running a one-day 20% off sitewide sale (code SAVE20) that day; it is not in these prices. Separate site offers, SAVE40 (40% off) and a 4+ vial bundle (40% off), are also not in these prices. The site does not list its payment methods publicly.",
+    "shipping_info": "United States only, shipped from Florida. Insured FedEx 2nd Day Air $12, free on orders of $250 or more; Express Overnight $60. Orders placed before 3 PM Eastern Monday to Friday ship the same day, with tracking.",
+    "shipping_payment_researched": "2026-12-01",
+    "code_disclosure": "I earn a commission when you use my code or link. For laboratory research use only. Not for human or veterinary use.",
+    "code_discount_pct": 20
+  },
+  "Inspira Peptides": {
+    "status": "not_applied",
+    "site_url": "https://v0-inspira-peptides.vercel.app",
+    "tracking_type": null,
+    "affiliate_link_base": null,
+    "promo_code": null,
+    "payment_methods": null,
+    "shipping_info": "Free shipping on orders over $150; cold-chain shipping available on vials and nasal sprays. USA made, third-party tested.",
+    "shipping_payment_researched": "2026-12-04",
+    "extra_links": [
+      {
+        "label": "COA & Testing",
+        "url": "https://v0-inspira-peptides.vercel.app/coa"
+      },
+      {
+        "label": "Full Catalog",
+        "url": "https://v0-inspira-peptides.vercel.app/catalog"
+      }
+    ]
+  }
+}

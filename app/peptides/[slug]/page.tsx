@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import LegacyPageShell from "@/components/LegacyPageShell";
+import { getAllCompoundSlugs, getCompoundContext } from "@/lib/catalog";
+import { extractLegacyPage } from "@/lib/legacy-page";
+import { buildMetadata, resolveSeo } from "@/lib/mydailykit";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return getAllCompoundSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const ctx = getCompoundContext(slug);
+  if (!ctx) {
+    return buildMetadata(null, {
+      title: "Compound not found — Discount Peptides",
+      description: "Requested research peptide compound could not be found.",
+      path: `/peptides/${slug}`,
+      noIndex: true,
+    });
+  }
+  const routePath = `/peptides/${ctx.slug}`;
+  const seo = await resolveSeo(routePath, { context: ctx });
+  return buildMetadata(seo, {
+    title: `${ctx.name} prices — compare research vendors | Discount Peptides`,
+    description: `${ctx.name} (research use only): ${ctx.vendor_prices} compared side by side, with discount codes and daily price checks.`,
+    path: routePath,
+  });
+}
+
+export default async function CompoundPage({ params }: PageProps) {
+  const { slug } = await params;
+  const ctx = getCompoundContext(slug);
+  if (!ctx) notFound();
+
+  const page = extractLegacyPage("index.html");
+  return (
+    <LegacyPageShell
+      pageKey={`peptide-${ctx.slug}`}
+      styles={page.styles}
+      bodyHtml={page.bodyHtml}
+      inlineScripts={page.inlineScripts}
+      externalScripts={page.externalScripts}
+    />
+  );
+}
