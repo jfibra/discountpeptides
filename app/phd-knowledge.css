@@ -1,0 +1,684 @@
+/* Peptide Health Digest Knowledge Base UI — matches Discount Peptides emerald palette */
+
+.phd-section-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+.phd-research {
+  max-width: 900px;
+  margin: 8px 0 12px;
+  padding: 28px 28px 24px;
+  background: var(--paper-raised, #0d1f18);
+  border: 1px solid var(--rule-strong, #285241);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-card, 0 6px 20px rgba(0, 0, 0, 0.24));
+  color: var(--ink, #f2f7f4);
+  font-family: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.phd-research-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule, #1a362b);
+  margin-bottom: 22px;
+}
+
+.phd-eyebrow {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage, #22c58b);
+  margin: 0 0 6px;
+}
+
+.phd-title {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-weight: 800;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink, #f2f7f4);
+}
+
+.phd-blend-note {
+  font-size: 13px;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 6px 0 0;
+}
+
+.phd-monograph {
+  padding-top: 22px;
+  border-top: 1px solid var(--rule, #1a362b);
+  margin-top: 24px;
+}
+
+.phd-monograph:first-of-type {
+  padding-top: 0;
+  border-top: none;
+  margin-top: 0;
+}
+
+.phd-mono-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.phd-mono-name {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--ink, #f2f7f4);
+}
+
+.phd-mono-short {
+  font-size: 13px;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 3px 0 0;
+}
+
+.phd-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.phd-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--rule-strong, #285241);
+  background: var(--paper-alt, #0a1913);
+  color: var(--sage-deep, #6ee7b7);
+}
+
+.phd-tier-badge.is-high {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(13, 41, 31, 0.9);
+  color: #6ee7b7;
+}
+
+.phd-tier-badge.is-mid {
+  border-color: rgba(242, 186, 73, 0.45);
+  background: rgba(242, 186, 73, 0.1);
+  color: var(--success, #f2ba49);
+}
+
+.phd-tier-badge.is-low {
+  border-color: rgba(240, 122, 122, 0.45);
+  background: rgba(240, 122, 122, 0.1);
+  color: #f8a4a4;
+}
+
+.phd-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11.5px;
+  color: var(--ink, #f2f7f4);
+}
+
+.phd-score-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.phd-score-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rule-strong, #285241);
+}
+
+.phd-score-dot.filled {
+  background: var(--sage, #22c58b);
+}
+
+.phd-reg-notice {
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--amber, #f07a7a);
+  background: var(--amber-bg, #2a1619);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #f6d3d3;
+}
+
+.phd-reg-notice.is-approved {
+  border-left-color: var(--sage, #22c58b);
+  background: var(--lowest-bg, #0d291f);
+  color: #d6f5e7;
+}
+
+.phd-reg-notice strong {
+  display: block;
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--amber, #f07a7a);
+}
+
+.phd-reg-notice.is-approved strong {
+  color: var(--sage-deep, #6ee7b7);
+}
+
+.phd-plain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.phd-plain-card {
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-md, 10px);
+  padding: 14px 15px;
+}
+
+.phd-plain-card h4 {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sage-deep, #6ee7b7);
+  margin: 0 0 7px;
+}
+
+.phd-plain-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 0;
+}
+
+.phd-subhead {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink, #f2f7f4);
+  margin: 20px 0 10px;
+}
+
+.phd-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.phd-spec-item {
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-sm, 6px);
+  padding: 10px 12px;
+}
+
+.phd-spec-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.phd-spec-item dt {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted, #6c8a7d);
+  margin-bottom: 4px;
+}
+
+.phd-spec-item dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink, #f2f7f4);
+  overflow-wrap: anywhere;
+}
+
+.phd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phd-tag {
+  display: inline-block;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 139, 0.1);
+  border: 1px solid rgba(34, 197, 139, 0.28);
+  color: var(--sage-deep, #6ee7b7);
+  text-decoration: none;
+}
+
+.phd-tag:hover {
+  background: rgba(34, 197, 139, 0.18);
+}
+
+.phd-studies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.phd-study-card {
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-md, 10px);
+  padding: 13px 15px;
+}
+
+.phd-study-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  color: var(--ink-muted, #6c8a7d);
+  margin-bottom: 6px;
+}
+
+.phd-study-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(34, 197, 139, 0.12);
+  color: var(--sage-deep, #6ee7b7);
+  font-weight: 600;
+}
+
+.phd-study-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 6px;
+  color: var(--ink, #f2f7f4);
+}
+
+.phd-study-outcome {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 0 0 8px;
+}
+
+.phd-study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.phd-study-links a {
+  color: var(--sage-deep, #6ee7b7);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.phd-study-links a:hover {
+  text-decoration: underline;
+}
+
+.phd-citations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phd-citations-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 12.5px;
+}
+
+.phd-citations-list a {
+  color: var(--ink, #f2f7f4);
+  text-decoration: none;
+}
+
+.phd-citations-list a:hover {
+  color: var(--sage-deep, #6ee7b7);
+  text-decoration: underline;
+}
+
+.phd-citation-id {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  color: var(--sage-deep, #6ee7b7);
+  white-space: nowrap;
+}
+
+.phd-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.phd-faq-item {
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-md, 10px);
+  padding: 11px 14px;
+}
+
+.phd-faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink, #f2f7f4);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.phd-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.phd-faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  color: var(--sage, #22c58b);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.phd-faq-item[open] summary::after {
+  content: "−";
+}
+
+.phd-faq-item p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft, #9bb5aa);
+}
+
+.phd-attribution {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule, #1a362b);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted, #6c8a7d);
+}
+
+.phd-attribution-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.phd-attribution a {
+  color: var(--sage-deep, #6ee7b7);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.phd-attribution a:hover {
+  text-decoration: underline;
+}
+
+.phd-attribution p {
+  margin: 0;
+}
+
+/* Split layout tweak so no extra gap sits between #compoundView and .phd-section-wrap */
+.dp-split-top .wrap {
+  padding-bottom: 0;
+}
+
+/* Category Hub & Category Detail Pages */
+.phd-cat-shell {
+  min-height: 100vh;
+  background: var(--paper, #07140f);
+  color: var(--ink, #f2f7f4);
+  font-family: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.phd-cat-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.phd-cat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule, #1a362b);
+}
+
+.phd-cat-brand {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink, #f2f7f4);
+  text-decoration: none;
+}
+
+.phd-cat-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.phd-cat-nav-links a {
+  color: var(--ink-soft, #9bb5aa);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.phd-cat-nav-links a:hover {
+  color: var(--sage-deep, #6ee7b7);
+}
+
+.phd-cat-hero {
+  background: linear-gradient(135deg, rgba(13, 31, 24, 0.96), rgba(7, 20, 15, 0.98));
+  border: 1px solid var(--rule-strong, #285241);
+  border-radius: var(--radius-lg, 14px);
+  padding: 28px 30px;
+  margin-bottom: 26px;
+}
+
+.phd-cat-hero h1 {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+  margin: 0 0 10px;
+}
+
+.phd-cat-hero .phd-cat-short {
+  font-size: 16px;
+  color: var(--ink, #f2f7f4);
+  margin: 0 0 10px;
+  max-width: 760px;
+}
+
+.phd-cat-hero .phd-cat-long {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 0;
+  max-width: 780px;
+}
+
+.phd-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.phd-cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--paper-raised, #0d1f18);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-lg, 14px);
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.phd-cat-card:hover {
+  border-color: var(--sage, #22c58b);
+  transform: translateY(-2px);
+}
+
+.phd-cat-card h2,
+.phd-cat-card h3 {
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-weight: 800;
+  font-size: 20px;
+  margin: 0;
+  color: var(--ink, #f2f7f4);
+}
+
+.phd-cat-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft, #9bb5aa);
+  margin: 0;
+}
+
+.phd-cat-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sage-deep, #6ee7b7);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.phd-cat-peptide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.phd-cat-peptide-card {
+  background: var(--paper-raised, #0d1f18);
+  border: 1px solid var(--rule, #1a362b);
+  border-radius: var(--radius-lg, 14px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phd-cat-peptide-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.phd-btn-primary,
+.phd-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-family: var(--font-display, 'Dosis', 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.phd-btn-primary {
+  background: var(--sage, #22c58b);
+  color: #041a12;
+}
+
+.phd-btn-primary:hover {
+  background: var(--sage-hover, #2fd99d);
+}
+
+.phd-btn-secondary {
+  background: var(--paper-alt, #0a1913);
+  border: 1px solid var(--rule-strong, #285241);
+  color: var(--sage-deep, #6ee7b7);
+}
+
+.phd-btn-secondary:hover {
+  border-color: var(--sage, #22c58b);
+}
+
+@media (max-width: 780px) {
+  .phd-research {
+    padding: 20px 18px;
+  }
+  .phd-plain-grid,
+  .phd-specs-grid,
+  .phd-cat-grid,
+  .phd-cat-peptide-grid {
+    grid-template-columns: 1fr;
+  }
+}

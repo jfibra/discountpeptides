@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LegacyPageShell from "@/components/LegacyPageShell";
+import PhdResearchSection from "@/components/PhdResearchSection";
 import { getAllCompoundSlugs, getCompoundContext } from "@/lib/catalog";
 import { extractLegacyPage } from "@/lib/legacy-page";
 import { buildMetadata, resolveSeo } from "@/lib/mydailykit";
+import { matchProductKnowledge } from "@/lib/phd-knowledge";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -38,7 +40,11 @@ export default async function CompoundPage({ params }: PageProps) {
   const ctx = getCompoundContext(slug);
   if (!ctx) notFound();
 
-  const page = extractLegacyPage("index.html");
+  const [page, knowledge] = await Promise.all([
+    Promise.resolve(extractLegacyPage("index.html")),
+    matchProductKnowledge(ctx.name),
+  ]);
+
   return (
     <LegacyPageShell
       pageKey={`peptide-${ctx.slug}`}
@@ -46,6 +52,7 @@ export default async function CompoundPage({ params }: PageProps) {
       bodyHtml={page.bodyHtml}
       inlineScripts={page.inlineScripts}
       externalScripts={page.externalScripts}
+      beforeFooter={<PhdResearchSection data={knowledge} />}
     />
   );
 }

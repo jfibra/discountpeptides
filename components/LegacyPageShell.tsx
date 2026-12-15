@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface LegacyPageShellProps {
   pageKey: string;
@@ -8,6 +8,16 @@ interface LegacyPageShellProps {
   bodyHtml: string;
   inlineScripts: string[];
   externalScripts: string[];
+  beforeFooter?: ReactNode;
+}
+
+function splitBeforeFooter(html: string): { topHtml: string; bottomHtml: string } | null {
+  const marker = '<footer id="disclosures">';
+  const idx = html.indexOf(marker);
+  if (idx === -1) return null;
+  const topHtml = html.slice(0, idx) + "</div>";
+  const bottomHtml = html.slice(idx).replace(/<\/div>\s*$/i, "");
+  return { topHtml, bottomHtml };
 }
 
 export default function LegacyPageShell({
@@ -16,6 +26,7 @@ export default function LegacyPageShell({
   bodyHtml,
   inlineScripts,
   externalScripts,
+  beforeFooter,
 }: LegacyPageShellProps) {
   const ranRef = useRef<string | null>(null);
 
@@ -59,6 +70,28 @@ export default function LegacyPageShell({
       ranRef.current = null;
     };
   }, [pageKey, inlineScripts, externalScripts]);
+
+  const split = beforeFooter ? splitBeforeFooter(bodyHtml) : null;
+
+  if (split) {
+    return (
+      <>
+        <style dangerouslySetInnerHTML={{ __html: styles }} />
+        <div
+          id="dp-page-root"
+          className="dp-split-top"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: split.topHtml }}
+        />
+        <div className="phd-section-wrap">{beforeFooter}</div>
+        <div
+          className="wrap dp-footer-wrap"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: split.bottomHtml }}
+        />
+      </>
+    );
+  }
 
   return (
     <>
