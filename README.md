@@ -1,5 +1,34 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Test site vs. production
+
+| Branch    | Deploys to                                   | Who sees it                  |
+| --------- | -------------------------------------------- | ---------------------------- |
+| `staging` | TEST — https://discountpeptides.vercel.app/   | Us + the client, for approval |
+| `main`    | PRODUCTION — https://www.discountspeptides.com/ (and discountspeptides.com) | Everyone |
+
+Day to day:
+
+1. Work on `staging` (or a feature branch merged into `staging`) and `git push origin staging`.
+   Vercel builds it and the test site updates. Production does not change.
+2. When the client approves, promote the same commits to production:
+   `git checkout main && git merge --ff-only staging && git push origin main`
+   (or open a pull request from `staging` into `main` and merge it).
+3. Never push unapproved work straight to `main`: every push to `main` goes live.
+
+One-time Vercel setting this relies on (Project → Settings → Domains): `discountpeptides.vercel.app`
+is connected to the Git branch `staging`, while `www.discountspeptides.com` / `discountspeptides.com`
+stay on the production branch `main`. Until that is set, `staging` pushes still build as Preview
+deployments (see the Deployments tab) but the test domain keeps showing production.
+
+## Purity, origin & COA module
+
+- `data/vendor_audit.json` — origin tier, COA status, labs and purity range for every vendor (the 68-vendor audit).
+- `templates/shared/purity-origin.{js,css}` — origin badges, 95–100% purity bars, the COA dossier drawer and the
+  COA upload simulator. `lib/legacy-page.ts` injects them into every legacy page ahead of the page's own scripts.
+- `/origin-coa-guide` (`templates/origin-coa-guide.html`) — the public Origin & COA Verification Guide.
+- The upload simulator stores submissions in the visitor's own browser (localStorage) only; nothing is uploaded.
+
 ## Getting Started
 
 First, run the development server:

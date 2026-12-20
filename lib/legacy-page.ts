@@ -10,6 +10,26 @@ export interface ExtractedPage {
 
 const pageCache = new Map<string, ExtractedPage>();
 
+let sharedPrelude: { script: string; styles: string } | null = null;
+
+/**
+ * Purity, Origin & COA module shared by every legacy page: the 68-vendor audit
+ * (data/vendor_audit.json) plus templates/shared/purity-origin.{js,css}. The
+ * script runs before the page's own inline scripts, so window.DPPO is ready
+ * when the price rows first render.
+ */
+function getSharedPrelude() {
+  if (sharedPrelude) return sharedPrelude;
+  const audit = fs.readFileSync(path.join(process.cwd(), "data", "vendor_audit.json"), "utf8");
+  const js = fs.readFileSync(path.join(process.cwd(), "templates", "shared", "purity-origin.js"), "utf8");
+  const css = fs.readFileSync(path.join(process.cwd(), "templates", "shared", "purity-origin.css"), "utf8");
+  sharedPrelude = {
+    script: `window.DP_AUDIT = ${JSON.stringify(JSON.parse(audit))};\n${js}`,
+    styles: css,
+  };
+  return sharedPrelude;
+}
+
 export function extractLegacyPage(templateName: string): ExtractedPage {
   const cached = pageCache.get(templateName);
   if (cached) return cached;
@@ -57,10 +77,11 @@ export function extractLegacyPage(templateName: string): ExtractedPage {
     .replace(/href="suppliers\.html"/g, 'href="/suppliers"')
     .replace(/href="privacy\.html"/g, 'href="/privacy"');
 
+  const prelude = getSharedPrelude();
   const extracted: ExtractedPage = {
-    styles,
+    styles: `${styles}\n${prelude.styles}`,
     bodyHtml: body.trim(),
-    inlineScripts,
+    inlineScripts: [prelude.script, ...inlineScripts],
     externalScripts,
   };
   pageCache.set(templateName, extracted);

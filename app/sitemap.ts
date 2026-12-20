@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${DEFAULT_SITE_URL}/`, changeFrequency: "daily", priority: 1 },
     { url: `${DEFAULT_SITE_URL}/categories`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${DEFAULT_SITE_URL}/suppliers`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${DEFAULT_SITE_URL}/origin-coa-guide`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${DEFAULT_SITE_URL}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${DEFAULT_SITE_URL}/privacy`, changeFrequency: "monthly", priority: 0.4 },
   ];

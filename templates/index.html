@@ -1623,6 +1623,7 @@
           <a href="/about" id="aboutLink">About</a>
           <a href="/categories" id="categoriesLink">Research Categories</a>
           <a href="/suppliers" id="suppliersLink">Suppliers Directory</a>
+          <a href="/origin-coa-guide" id="originGuideLink">Origin &amp; COA Guide</a>
           <a href="https://peptidehealthdigest.vercel.app/" id="testingLink" target="_blank" rel="noopener" aria-label="Peptide Health Digest (opens in a new tab)">Peptide Health Digest <span aria-hidden="true">&#8599;</span></a>
           <a href="#disclosures">Disclosures</a>
         </div>
@@ -1678,6 +1679,7 @@
         <button type="button" class="bc-nav-format" data-nav-filter="Oral">Oral</button>
         <button type="button" class="bc-nav-format" data-nav-filter="Water">Water</button>
         <a href="/suppliers">Suppliers</a>
+        <a href="/origin-coa-guide">Origin &amp; COA</a>
         <a href="/about">About</a>
         <a href="https://peptidehealthdigest.vercel.app/" target="_blank" rel="noopener" class="nav-highlight">Research &#8599;</a>
       </nav>
@@ -1692,6 +1694,7 @@
       <div class="bc-cat-footer">
         <button type="button" id="catSavedBtn"><span>&#9733; Saved Watchlist</span><span>&rarr;</span></button>
         <a href="/suppliers"><span>Browse All Suppliers</span><span>&rarr;</span></a>
+        <a href="/origin-coa-guide"><span>Origin &amp; Purity Guide</span><span>&rarr;</span></a>
         <a href="/about"><span>How We Check Prices</span><span>&rarr;</span></a>
       </div>
     </aside>
@@ -2368,7 +2371,18 @@ function renderPriceRow(vendor, price, item, lowestVal){
   // Price per mg, only where the size is a single plain mg amount (not combos).
   const perMgHtml = cur === 'USD' && item.amount_mg > 0 && !/[\/+]/.test(item.size)
     ? `<span class="per-mg">${fmtPrice((codePrice != null ? codePrice : price) / item.amount_mg)}/mg</span>` : '';
-  const inner = `<span class="vendor">${vendor}${stateLabel}${liveBadge}${popularBadge}${shipLabel}</span><span class="val">${priceHtml}${perMgHtml}${saleBadge}${codeBadge}${codeDisclosure}${unavailableTag}</span>`;
+  // Purity, origin & COA (templates/shared/purity-origin.js): origin badge by
+  // the vendor name, purity-adjusted $/mg, and the 95–100% purity bar. Compound
+  // pages get the detailed bar.
+  const PO = window.DPPO;
+  const detailedRow = document.body.classList.contains('compound-mode');
+  const originHtml = PO ? PO.originBadge(vendor) : '';
+  const pureMgHtml = PO && perMgHtml ? PO.pureMgHtml(vendor, item, codePrice != null ? codePrice : price, { showPending: detailedRow }) : '';
+  const purityHtml = PO ? PO.purityBlock(vendor, item, { detailed: detailedRow }) : '';
+  // Affiliate links are marked "(paid link)", as the site disclaimers promise.
+  const paidTag = link.url && link.state === 'affiliate' ? `<span class="paid-link">(paid link)</span>` : '';
+  const footHtml = codeBadge || codeDisclosure || paidTag ? `<span class="row-foot">${codeBadge}${codeDisclosure}${paidTag}</span>` : '';
+  const inner = `<span class="vendor">${vendor}${originHtml}${stateLabel}${liveBadge}${popularBadge}${shipLabel}</span><span class="val">${priceHtml}${perMgHtml}${pureMgHtml}${saleBadge}${unavailableTag}</span>${purityHtml}${footHtml}`;
   if (link.url){
     return `<a class="price-row ${isLowest ? 'lowest' : ''}" href="${link.url}" target="_blank" rel="noopener sponsored" onclick="trackClick('${vendor.replace(/'/g,"\\'")}', '${item.peptide.replace(/'/g,"\\'")}')">${inner}</a>`;
   }
@@ -2949,6 +2963,10 @@ if (COMPOUND_SLUG){
 
 render();
 
+// A COA submitted with the upload simulator (purity-origin.js) redraws the rows,
+// so the vendor's bar moves from "COA pending" to its new purity straight away.
+window.addEventListener('dppo-change', () => render());
+
 // ---------- Trust strip ----------
 // Every number here is computed from real data, not hardcoded — so it never
 // goes stale as vendors and products get added.
@@ -3219,7 +3237,7 @@ function renderDeals(){
         <span class="deal-now">${fmtVendorPrice(d.now, d.vendor)}</span>
         <span class="deal-was">${fmtVendorPrice(d.was, d.vendor)}</span>
       </div>
-      <span class="deal-off">${d.pct}% off</span>
+      <span class="deal-off">${d.pct}% off</span>${link.state === 'affiliate' ? ' <span class="paid-link">(paid link)</span>' : ''}
     </a>`;
   }).join('');
   band.classList.add('show');
@@ -3626,7 +3644,8 @@ updateHeroStats();
       var low = usd.length ? i.prices[usd[0]] : null;
       var rows = vendors.map(function(v){
         var url = linkFor(v, i);
-        var inner = '<span class="vendor">' + esc(v) + shipLabel(v) + '</span><span class="val"><span class="price-amount" data-currency="' + curOf(v) + '">' + money(i.prices[v], v) + '</span></span>';
+        var paid = cfg && cfg[v] && cfg[v].status === 'approved' && cfg[v].affiliate_link_base ? '<span class="paid-link">(paid link)</span>' : '';
+        var inner = '<span class="vendor">' + esc(v) + shipLabel(v) + '</span><span class="val"><span class="price-amount" data-currency="' + curOf(v) + '">' + money(i.prices[v], v) + '</span>' + paid + '</span>';
         var cls = 'price-row' + (curOf(v) === 'USD' && low != null && i.prices[v] === low ? ' lowest' : '');
         return url ? '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored">' + inner + '</a>'
                    : '<div class="' + cls + ' unavailable">' + inner + '</div>';

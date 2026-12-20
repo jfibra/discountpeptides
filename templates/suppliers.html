@@ -289,6 +289,14 @@
     color:var(--ink-soft);
   }
   .dp-foot-links a{color:inherit;}
+  /* Purity, origin & COA (templates/shared/purity-origin.js) */
+  .sc-name .dppo-origin-wrap{vertical-align:4px;}
+  .fchip-sep{flex-basis:100%; height:0;}
+  .hero-origin-note{margin-top:10px !important; font-size:13.5px !important;}
+  .hero-origin-note a{color:#6EE7B7;}
+  .sc-actions .btn-visit{position:relative; padding-bottom:9px;}
+  .sc-actions .btn-visit .paid-link{position:absolute; left:0; right:0; bottom:4px; display:block; height:auto; text-align:center; font-size:9px; line-height:1;}
+  .row-body .paid-link{font-size:9.5px;}
 </style>
 <link rel="stylesheet" href="/ambient.css?v=2">
 </head>
@@ -330,6 +338,7 @@
       <nav class="bc-sub-nav" aria-label="Primary navigation">
         <a href="/">Compare Prices</a>
         <a href="/suppliers" class="is-active" aria-current="page">Suppliers</a>
+        <a href="/origin-coa-guide">Origin &amp; COA</a>
         <a href="/about">About</a>
         <a href="https://peptidehealthdigest.vercel.app/" target="_blank" rel="noopener">Research &#8599;</a>
         <a href="/privacy">Privacy</a>
@@ -342,6 +351,7 @@
     <div class="bc-page-hero-kicker">Supplier Directory &middot; Checked Details</div>
     <h1 id="suppliersHeroTitle">Find a research peptide supplier</h1>
     <p>Every shop we compare prices from, with shipping regions, payment methods, verified discount codes, and community reviews in one place.</p>
+    <p class="hero-origin-note">Each supplier now shows its <strong>origin badge</strong> and <strong>catalog purity bar</strong>. <a href="/origin-coa-guide">How we classify origin &amp; collect COAs &rarr;</a></p>
   </section>
 
   <div class="search-panel reveal" style="--reveal-delay:60ms;">
@@ -362,6 +372,12 @@
       <button type="button" class="fchip" data-filter="cards" aria-pressed="false">Takes cards</button>
       <button type="button" class="fchip" data-filter="crypto" aria-pressed="false">Takes crypto</button>
       <button type="button" class="fchip" data-filter="ship" aria-pressed="false">Shipping info</button>
+      <span class="fchip-sep" aria-hidden="true"></span>
+      <button type="button" class="fchip" data-filter="verified" aria-pressed="false">3rd-party COA verified</button>
+      <button type="button" class="fchip" data-filter="origus" aria-pressed="false">US-Made</button>
+      <button type="button" class="fchip" data-filter="origcnus" aria-pressed="false">CN API &middot; US Vial</button>
+      <button type="button" class="fchip" data-filter="origcn" aria-pressed="false">CN-Made</button>
+      <button type="button" class="fchip" data-filter="origeu" aria-pressed="false">EU-Made</button>
     </div>
     <div class="popular" id="popularRow">
       <span class="popular-label">Popular:</span>
@@ -609,6 +625,9 @@ function supplierCardHtml(name){
   const cfg = VENDOR_CONFIG[name];
   const productCount = countProductsForVendor(name);
   const safe = escapeHtml(name);
+  // Origin badge + catalog purity roll-up (templates/shared/purity-origin.js).
+  const PO = window.DPPO;
+  const originKey = PO ? PO.originKey(name) : 'pending';
 
   // Pills: only things we actually hold.
   const pills = [];
@@ -684,7 +703,7 @@ function supplierCardHtml(name){
       rows.push(`
       <div class="row">
         <span class="row-ico" title="Vendor pages">${icon('ext')}</span>
-        <div class="row-body">${links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener sponsored" ${trackClickAttr(name)}>${escapeHtml(l.label)}</a>`).join(' · ')}</div>
+        <div class="row-body">${links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener sponsored" ${trackClickAttr(name)}>${escapeHtml(l.label)}</a> <span class="paid-link">(paid link)</span>`).join(' · ')}</div>
       </div>`);
     }
   }
@@ -763,7 +782,7 @@ function supplierCardHtml(name){
 
   const link = resolveVendorLink(name, { peptide: 'suppliers', vendor_product_urls: {} });
   const visitBtn = link.url
-    ? `<a href="${escapeHtml(link.url)}" target="_blank" rel="${link.state === 'affiliate' ? 'noopener sponsored' : 'noopener'}" class="btn-visit" ${trackClickAttr(name)}>Visit site ${icon('ext')}</a>`
+    ? `<a href="${escapeHtml(link.url)}" target="_blank" rel="${link.state === 'affiliate' ? 'noopener sponsored' : 'noopener'}" class="btn-visit" ${trackClickAttr(name)}>Visit site ${icon('ext')}${link.state === 'affiliate' ? '<span class="paid-link">(paid link)</span>' : ''}</a>`
     : `<span class="btn-visit disabled">No site</span>`;
 
   const flags = {
@@ -772,6 +791,11 @@ function supplierCardHtml(name){
     cards: keys.some(k => CARD_KEYS.includes(k)),
     crypto: keys.some(k => CRYPTO_KEYS.includes(k)),
     ship: Boolean(cfg.shipping_info),
+    origus: originKey === 'us',
+    origcnus: originKey === 'cn_us',
+    origcn: originKey === 'cn',
+    origeu: originKey === 'eu',
+    verified: Boolean(PO && PO.tierKey(name) === 'verified'),
   };
   const dataAttrs = Object.entries(flags).map(([k, v]) => `data-${k}="${v ? 1 : 0}"`).join(' ');
 
@@ -779,10 +803,11 @@ function supplierCardHtml(name){
     <article class="supplier-card reveal" id="supplier-${slug(name)}" data-name="${safe.toLowerCase()}" ${dataAttrs}>
       <div class="sc-head">
         <span class="mono sc-logo" aria-hidden="true">${monogram(name)}</span>
-        <h3 class="sc-name">${safe}</h3>
+        <h3 class="sc-name">${safe}${PO ? PO.originBadge(name) : ''}</h3>
         ${reviewsBtn}
       </div>
       <div class="sc-pills">${pills.join('')}</div>
+      ${PO ? PO.supplierRollup(name, productCount) : ''}
       <div class="sc-rows">${rows.join('')}${reviewsPanel}</div>
       <div class="sc-actions">
         ${visitBtn}
@@ -911,6 +936,8 @@ async function init(){
   applyFilters();
 }
 init();
+// COA upload simulator (purity-origin.js): redraw roll-ups and badges.
+window.addEventListener('dppo-change', () => { buildSuppliers(); applyFilters(); });
 window.addEventListener('dp-members', (e) => {
   if (!e.detail || !e.detail.sales) return;
   VENDOR_SALES = e.detail.vendor_sales || {};

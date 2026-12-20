@@ -1,0 +1,76 @@
+/* Site-wide Disclaimers (components/SiteDisclaimers.tsx), bottom of every page. */
+.dp-disclaimers {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 34px 24px 40px;
+  background: linear-gradient(180deg, rgba(5, 16, 11, 0.6) 0%, rgba(5, 16, 11, 0.94) 40%);
+  border-top: 1px solid #1a362b;
+  color: #9bb5aa;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.dp-disclaimers-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.dp-disclaimers h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: "Dosis", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+.dp-disclaimers h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #1a362b;
+}
+.dp-disclaimers-list {
+  list-style: none;
+  counter-reset: dp-disc;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 36px;
+}
+.dp-disclaimers-list li {
+  counter-increment: dp-disc;
+  position: relative;
+  padding-left: 32px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.dp-disclaimers-list li::before {
+  content: counter(dp-disc);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #285241;
+  border-radius: 50%;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #22c58b;
+}
+.dp-disclaimers-list strong {
+  color: #f2f7f4;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .dp-disclaimers {
+    padding: 28px 16px 34px;
+  }
+  .dp-disclaimers-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

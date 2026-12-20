@@ -8,6 +8,7 @@ import {
   resolveSeo,
   SITE_NAME,
 } from "@/lib/mydailykit";
+import SiteDisclaimers from "@/components/SiteDisclaimers";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -120,6 +121,8 @@ gtag('js', new Date());`}
         </Script>
 
         {children}
+
+        <SiteDisclaimers />
 
         <Script src="/ga-consent.js" strategy="afterInteractive" />
       </body>

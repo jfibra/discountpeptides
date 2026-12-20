@@ -70,6 +70,7 @@ export default async function CategoryDetailPage({
             <Link href="/">All Prices</Link>
             <Link href="/categories">Research Categories</Link>
             <Link href="/suppliers">Suppliers</Link>
+            <Link href="/origin-coa-guide">Origin &amp; COA</Link>
             <Link href="/about">About</Link>
           </nav>
         </header>

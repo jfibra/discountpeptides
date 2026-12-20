@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origin &amp; COA Verification Guide — Discount Peptides</title>
+<meta name="description" content="How Discount Peptides classifies US-Made, CN API · US Vial, CN-Made and EU-Made research peptide vendors, how the 95–100% purity bars work, and the origin & COA audit of every tracked supplier.">
+<link rel="canonical" href="https://discountspeptides.com/origin-coa-guide">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same Bacola-inspired emerald palette and typography as index.html / about.html. */
+  :root{
+    --paper:#07140F; --paper-raised:#0D1F18; --paper-alt:#0A1913; --ink:#F2F7F4; --ink-soft:#9BB5AA; --ink-muted:#6C8A7D;
+    --rule:#1A362B; --rule-strong:#285241; --sage:#22C58B; --sage-deep:#6EE7B7; --amber:#F07A7A;
+    --lowest:#34D399; --lowest-bg:#0D291F; --success:#F2BA49;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight:400; line-height:1.6;}
+  .wrap{max-width:1360px; margin:0 auto; padding:0 24px 80px;}
+  .guide{max-width:1180px; margin:0 auto;}
+  a{color:inherit;}
+  h2{font-family:'Dosis', sans-serif; font-weight:800; font-size:clamp(24px, 3vw, 30px); line-height:1.15; margin:60px 0 6px;}
+  .eyebrow{font-family:'Dosis', sans-serif; font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin:60px 0 4px;}
+  .eyebrow + h2{margin-top:0;}
+  .sect-sub{font-size:14.5px; color:var(--ink-soft); margin:0 0 22px; max-width:760px;}
+  .sect-sub strong{color:var(--ink);}
+
+  /* Hero */
+  .bc-page-hero.hero-origin{
+    background:
+      radial-gradient(ellipse 60% 90% at 88% 20%, rgba(34,197,139,.22), transparent 60%),
+      radial-gradient(ellipse 40% 60% at 70% 100%, rgba(242,186,73,.10), transparent 70%),
+      linear-gradient(120deg, #06140E 0%, #0A2219 55%, #0C2A1E 100%);
+  }
+  .hero-origin h1{max-width:820px !important;}
+  .hero-origin p{max-width:720px !important;}
+  .hero-flags{position:absolute; right:34px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; opacity:.95;}
+  .hero-flags .dppo-origin{font-size:12px; padding:4px 10px; border-radius:7px;}
+  .hero-flags .dppo-flag{width:19px; height:13px;}
+  .hero-flags .dppo-flag-white{width:14px; height:14px;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .g-btn{display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; font-family:'Dosis', sans-serif; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; background:var(--sage); color:#041A12; border:1px solid var(--sage); transition:background .14s, border-color .14s, color .14s;}
+  .g-btn:hover{background:#2FD99D; border-color:#2FD99D;}
+  .g-btn.ghost{background:rgba(7,20,15,.6); color:var(--sage-deep); border-color:var(--rule-strong);}
+  .g-btn.ghost:hover{border-color:var(--sage); color:var(--ink);}
+  @media (max-width:1020px){ .hero-flags{display:none;} }
+
+  /* Stats */
+  .g-stats{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; overflow:hidden;}
+  .g-stat{padding:18px 20px; border-right:1px solid var(--rule);}
+  .g-stat:last-child{border-right:0;}
+  .g-stat-num{font-family:'Dosis', sans-serif; font-weight:800; font-size:clamp(28px, 4vw, 40px); line-height:1.1; color:var(--sage-deep);}
+  .g-stat-num.amber{color:#FCD34D;} .g-stat-num.slate{color:#CBD5E1;}
+  .g-stat-label{font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-top:4px;}
+  .g-split{grid-column:1 / -1; border-top:1px solid var(--rule); padding:14px 20px 16px;}
+  .g-split-bar{display:flex; height:10px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.05);}
+  .g-split-bar span{display:block; height:100%;}
+  .g-split-legend{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:9px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
+  .g-split-legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:-1px;}
+  .c-us{background:#60A5FA;} .c-cn_us{background:#10B981;} .c-cn{background:#F87171;} .c-eu{background:#818CF8;} .c-pending{background:#94A3B8;}
+  @media (max-width:760px){ .g-stats{grid-template-columns:repeat(2, minmax(0,1fr));} .g-stat:nth-child(2){border-right:0;} .g-stat:nth-child(-n+2){border-bottom:1px solid var(--rule);} }
+
+  /* Supply chain */
+  .chain{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; counter-reset:none;}
+  .chain li{position:relative; background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:20px 20px 18px;}
+  .chain li:not(:last-child)::after{content:'\2192'; position:absolute; right:-14px; top:50%; transform:translate(50%, -50%); width:26px; height:26px; display:grid; place-items:center; border-radius:50%; background:var(--paper); border:1px solid var(--rule-strong); color:var(--sage-deep); font-size:13px; z-index:1;}
+  .chain-num{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em; color:var(--sage);}
+  .chain h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:21px; margin:6px 0 6px;}
+  .chain p{font-size:14px; line-height:1.55; color:var(--ink-soft); margin:0;}
+  .chain .q{display:block; margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-muted);}
+  .caveat{margin:14px 0 0; padding:12px 16px; border-radius:12px; border:1px solid rgba(242,186,73,.45); background:linear-gradient(135deg, rgba(242,186,73,.10), rgba(13,31,24,.6)); font-size:14px; color:#F5D48A;}
+  .caveat strong{color:var(--success);}
+  @media (max-width:860px){ .chain{grid-template-columns:1fr;} .chain li:not(:last-child)::after{right:50%; top:auto; bottom:-14px; transform:translate(50%, 50%) rotate(90deg);} }
+
+  /* Origin cards */
+  .origin-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px;}
+  .origin-card{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:18px 20px;}
+  .origin-card-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+  .origin-card .dppo-origin{font-size:11px; padding:3px 8px; border-radius:6px;}
+  .origin-card .dppo-flag{width:17px; height:12px;}
+  .origin-count{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-muted); white-space:nowrap;}
+  .origin-card h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:20px; margin:0 0 6px;}
+  .origin-card p{font-size:13.5px; line-height:1.55; color:var(--ink-soft); margin:0 0 6px;}
+  .origin-card dl{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:10px 0 0; padding-top:10px; border-top:1px solid var(--rule); font-size:12.5px;}
+  .origin-card dt{font-family:'IBM Plex Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); padding-top:2px;}
+  .origin-card dd{margin:0; color:var(--ink);}
+  @media (max-width:760px){ .origin-grid{grid-template-columns:1fr;} }
+
+  /* Purity tiers */
+  .tier-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
+  .tier-card{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:10px;}
+  .tier-card h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:19px; margin:0; display:flex; align-items:center; gap:8px;}
+  .tier-card h3 i{width:12px; height:12px; border-radius:3px; display:inline-block;}
+  .tier-card p{font-size:13.5px; line-height:1.55; color:var(--ink-soft); margin:0;}
+  .tier-card .eg{font-family:'IBM Plex Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); margin-top:auto;}
+  .tier-sample{border:1px solid var(--rule); border-radius:10px; background:var(--paper-alt); padding:9px 10px;}
+  .tier-sample-name{font-size:12px; font-weight:600; margin-bottom:7px;}
+  .tier-sample-name .dppo-origin-wrap{margin-left:6px;}
+  .pure-mg-note{margin:16px 0 0; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--paper-raised); font-size:14px; color:var(--ink-soft);}
+  .pure-mg-note code{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--sage-deep); background:rgba(34,197,139,.08); padding:1px 6px; border-radius:4px;}
+  @media (max-width:860px){ .tier-grid{grid-template-columns:1fr;} }
+
+  /* COA fields */
+  .coa-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:14px; overflow:hidden;}
+  .coa-item{background:var(--paper-raised); padding:16px 18px;}
+  .coa-item h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:17px; margin:0 0 4px; display:flex; align-items:baseline; gap:8px;}
+  .coa-item h3 span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sage); font-weight:500;}
+  .coa-item p{font-size:13px; line-height:1.5; color:var(--ink-soft); margin:0;}
+  @media (max-width:860px){ .coa-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:560px){ .coa-grid{grid-template-columns:1fr;} }
+
+  /* Audit table */
+  .audit-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px;}
+  .audit-search{flex:1 1 220px; max-width:320px; padding:9px 14px; border-radius:999px; border:1px solid var(--rule-strong); background:var(--paper-raised); color:var(--ink); font:inherit; font-size:14px;}
+  .audit-search:focus{outline:none; border-color:var(--sage);}
+  .achip{font-family:'IBM Plex Mono', monospace; font-size:11px; padding:6px 11px; border-radius:999px; border:1px solid var(--rule-strong); background:transparent; color:var(--ink-soft); cursor:pointer; white-space:nowrap;}
+  .achip:hover{color:var(--ink); border-color:var(--sage);}
+  .achip[aria-pressed="true"]{background:var(--lowest-bg); border-color:var(--lowest); color:var(--lowest);}
+  .achip-sep{width:1px; height:22px; background:var(--rule-strong); margin:0 4px;}
+  .audit-count{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-muted); margin-left:auto;}
+  .audit-wrap{border:1px solid var(--rule); border-radius:14px; overflow:auto; background:var(--paper-raised); max-height:780px;}
+  table.audit{width:100%; border-collapse:collapse; min-width:940px; font-size:13px;}
+  table.audit thead th{position:sticky; top:0; z-index:1; background:#0F251C; text-align:left; font-family:'IBM Plex Mono', monospace; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-soft); padding:11px 12px; border-bottom:1px solid var(--rule-strong); white-space:nowrap;}
+  table.audit td{padding:11px 12px; border-bottom:1px solid var(--rule); vertical-align:middle;}
+  table.audit tbody tr:hover td{background:rgba(34,197,139,.04);}
+  table.audit tbody tr:last-child td{border-bottom:0;}
+  .a-num{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-muted); width:36px;}
+  .a-vendor{font-weight:600; white-space:nowrap;}
+  .a-vendor a{text-decoration:none;}
+  .a-vendor a:hover{color:var(--sage-deep); text-decoration:underline;}
+  .a-origin .dppo-origin-wrap{margin-left:0;}
+  .a-purity{width:300px; min-width:260px;}
+  .a-notes{color:var(--ink-soft); font-size:12.5px; line-height:1.45; min-width:240px;}
+  .a-empty{padding:28px; text-align:center; color:var(--ink-muted); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+
+  /* Outreach steps */
+  .steps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;}
+  .step{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:18px;}
+  .step-num{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; color:var(--sage);}
+  .step h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:19px; margin:6px 0 6px;}
+  .step p{font-size:13.5px; line-height:1.55; color:var(--ink-soft); margin:0;}
+  @media (max-width:960px){ .steps{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+
+  /* Simulator */
+  .sim-panel{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:20px; align-items:start;}
+  .sim-side{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:20px;}
+  .sim-side h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:20px; margin:0 0 8px;}
+  .sim-side ol{margin:0; padding-left:20px; font-size:13.5px; line-height:1.65; color:var(--ink-soft);}
+  .sim-side ol strong{color:var(--ink);}
+  .sim-mount{background:var(--paper-raised); border:1px solid var(--rule-strong); border-radius:14px; padding:20px;}
+  @media (max-width:900px){ .sim-panel{grid-template-columns:1fr;} }
+
+  .ruo{font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--amber); margin-top:56px; padding-top:24px; border-top:1px solid var(--rule);}
+  .dp-foot-links{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-top:14px;}
+  @media (max-width:600px){ .wrap{padding:0 14px 64px;} }
+</style>
+<link rel="stylesheet" href="/ambient.css?v=2">
+</head>
+<body>
+<div class="ambient-background" aria-hidden="true"><span class="ambient-network"></span><span class="ambient-orb ambient-orb-a"></span><span class="ambient-orb ambient-orb-b"></span><span class="ambient-orb ambient-orb-c"></span></div>
+<div class="wrap">
+  <header class="bc-sub-header bc-sticky-nav">
+    <div class="bc-sub-announce">
+      <span><strong>Origin &amp; COA Verification</strong> &middot; Where each vendor's peptides are made, and how their purity is checked</span>
+    </div>
+    <div class="bc-sub-bar">
+      <a href="/" class="bc-sub-brand">
+        <img src="/logo-symbol.svg" alt="" aria-hidden="true">
+        <span class="bc-sub-brand-stack">
+          <span class="bc-sub-brand-name">Discount <em>Peptides.</em></span>
+          <span class="bc-sub-brand-sub">Independent Research Price Index</span>
+        </span>
+      </a>
+      <nav class="bc-sub-nav" aria-label="Primary navigation">
+        <a href="/">Compare Prices</a>
+        <a href="/suppliers">Suppliers</a>
+        <a href="/origin-coa-guide" class="is-active" aria-current="page">Origin &amp; COA</a>
+        <a href="/about">About</a>
+        <a href="https://peptidehealthdigest.vercel.app/" target="_blank" rel="noopener">Research &#8599;</a>
+        <a href="/" class="is-cta">Browse Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guide">
+  <section class="bc-page-hero hero-origin reveal" aria-labelledby="guideHeroTitle">
+    <div class="bc-page-hero-kicker">Editorial &amp; Verification Protocol</div>
+    <h1 id="guideHeroTitle">How we verify Chinese vs. American origin &amp; collect vendor purity sheets</h1>
+    <p>Many research peptide companies say "Made in USA" because they ship from a US warehouse or freeze-dry imported powder at home. This is how Discount Peptides classifies every vendor's supply chain honestly, and how lot-specific certificates of analysis (COAs) get onto the price list.</p>
+    <div class="hero-actions">
+      <a class="g-btn" href="#audit">See the vendor audit</a>
+      <a class="g-btn ghost" href="#simulator">Submit a COA</a>
+    </div>
+    <div class="hero-flags" id="heroFlags" aria-hidden="true"></div>
+  </section>
+
+  <div class="g-stats reveal" id="guideStats" aria-label="Audit summary"></div>
+
+  <p class="eyebrow">Origin</p>
+  <h2>Shipping, finishing and synthesis are three different things</h2>
+  <p class="sect-sub">A peptide passes through three steps before it reaches you. "Made in" should describe the first one, but a vendor's address usually only tells you about the last.</p>
+  <ol class="chain reveal">
+    <li>
+      <span class="chain-num">01</span>
+      <h3>Synthesis (raw API)</h3>
+      <p>The peptide chain itself is built, usually by solid-phase peptide synthesis (SPPS), then purified. Most of the world's research-grade raw API is made in China.</p>
+      <span class="q">Ask: where was this lot synthesized?</span>
+    </li>
+    <li>
+      <span class="chain-num">02</span>
+      <h3>Lyophilization &amp; fill</h3>
+      <p>The purified powder is dissolved, sterile-filtered, filled into vials and freeze-dried. This can happen in the US on imported API: domestic finishing, not domestic synthesis.</p>
+      <span class="q">Ask: where was it vialed and freeze-dried?</span>
+    </li>
+    <li>
+      <span class="chain-num">03</span>
+      <h3>Fulfillment &amp; shipping</h3>
+      <p>The finished vial ships from a warehouse. A US return address, US courier or fast domestic delivery says nothing about steps 1 and 2 on its own.</p>
+      <span class="q">Ask: where does the order ship from?</span>
+    </li>
+  </ol>
+  <p class="caveat"><strong>Our rule:</strong> domestic shipping alone does not prove US raw-API synthesis. A vendor is only listed as US-Made when batch synthesis and lyophilization documentation is on file.</p>
+
+  <p class="eyebrow">Classifications</p>
+  <h2>The origin badges on every vendor row</h2>
+  <p class="sect-sub">Each vendor name on the price list, in the Compare All Offers view and in the Suppliers directory carries one of these badges. The flag sits to the right of the text; the <strong>?</strong> next to it explains the badge.</p>
+  <div class="origin-grid" id="originCards"></div>
+
+  <p class="eyebrow">Purity</p>
+  <h2>The 95–100% purity bar</h2>
+  <p class="sect-sub">Every vendor offer carries a purity bar scaled from <strong>95.0% to 100.0%</strong>, so a 98.6% and a 99.8% result look visibly different. A row is never left blank: until a COA is on file, the bar shows where the vendor stands in our outreach.</p>
+  <div class="tier-grid" id="tierCards"></div>
+  <p class="pure-mg-note"><strong style="color:var(--ink)">Purity-adjusted price.</strong> For 3rd-party verified rows we also show <code>$ / pure mg</code> = price &divide; (mg &times; purity). Where we only hold a vendor-wide range, it uses the <em>low end</em> of that range, so the figure is conservative. Click any purity bar to open that vendor's COA dossier.</p>
+
+  <p class="eyebrow">Reading a COA</p>
+  <h2>What a complete COA dossier contains</h2>
+  <p class="sect-sub">These are the fields we ask vendors for, and what the dossier drawer shows for each row. Anything a vendor hasn't provided is marked <em>Not on file</em> rather than guessed.</p>
+  <div class="coa-grid reveal">
+    <div class="coa-item"><h3>HPLC purity <span>%</span></h3><p>Share of the sample that is the target peptide, by high-performance liquid chromatography. Drives the purity bar.</p></div>
+    <div class="coa-item"><h3>LC-MS identity <span>PASS / FAIL</span></h3><p>Mass spectrometry confirms the molecule is the one on the label. High purity of the wrong compound still fails.</p></div>
+    <div class="coa-item"><h3>Measured net fill <span>mg</span></h3><p>How much peptide is actually in the vial, compared with the label amount.</p></div>
+    <div class="coa-item"><h3>Endotoxin <span>LAL</span></h3><p>Bacterial endotoxin by limulus amebocyte lysate test. Shown only when the vendor had it tested.</p></div>
+    <div class="coa-item"><h3>Heavy metals <span>ICP-MS</span></h3><p>Lead, arsenic, cadmium and mercury screening. Shown only when tested.</p></div>
+    <div class="coa-item"><h3>Lab name</h3><p>Who ran the test. Independent labs (Janoshik, Freedom Diagnostics, Kovera, MZ Biolabs, Proof Point, Accumark, Vanguard and others) rank above in-house sheets.</p></div>
+    <div class="coa-item"><h3>Lot #</h3><p>Ties the report to one production batch. A COA without a lot number can't be matched to the vial you receive.</p></div>
+    <div class="coa-item"><h3>Lab verification key</h3><p>A code many labs print so anyone can look the report up on the lab's own site and confirm it wasn't edited.</p></div>
+    <div class="coa-item"><h3>Test date</h3><p>When the batch was tested. Old reports on a long-running listing may not match current stock.</p></div>
+  </div>
+
+  <p class="eyebrow" id="audit">Audit</p>
+  <h2>Origin &amp; COA audit of every tracked vendor</h2>
+  <p class="sect-sub" id="auditSub">The starting point for the badges and bars on the site. Click a purity bar or vendor name to open its dossier.</p>
+  <div class="audit-tools" role="group" aria-label="Filter the vendor audit">
+    <input type="search" class="audit-search" id="auditSearch" placeholder="Search vendors or labs…" aria-label="Search vendors or labs" autocomplete="off">
+    <span class="achip-sep" aria-hidden="true"></span>
+    <span id="originChips"></span>
+    <span class="achip-sep" aria-hidden="true"></span>
+    <span id="tierChips"></span>
+    <span class="audit-count" id="auditCount" aria-live="polite"></span>
+  </div>
+  <div class="audit-wrap">
+    <table class="audit">
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">Vendor</th><th scope="col">Origin badge</th><th scope="col">COA status</th><th scope="col">Purity (95–100%)</th><th scope="col">Testing lab(s) &amp; audit notes</th></tr>
+      </thead>
+      <tbody id="auditBody"></tbody>
+    </table>
+  </div>
+
+  <p class="eyebrow">Outreach</p>
+  <h2>How we collect vendor purity sheets</h2>
+  <p class="sect-sub">Every vendor marked <em>COA pending</em> is in active outreach, not missing data.</p>
+  <div class="steps reveal">
+    <div class="step"><span class="step-num">01</span><h3>Origin questionnaire</h3><p>Each vendor gets an origin disclosure questionnaire: where the raw API is synthesized, and where vials are filled and lyophilized.</p></div>
+    <div class="step"><span class="step-num">02</span><h3>Batch COA request</h3><p>We ask for lot-specific HPLC and mass-spec reports for the products listed here, not a generic sample sheet.</p></div>
+    <div class="step"><span class="step-num">03</span><h3>Lab verification</h3><p>Reports are checked against the issuing lab using the lot number and verification key where the lab offers one.</p></div>
+    <div class="step"><span class="step-num">04</span><h3>Publish to the row</h3><p>The vendor's row moves from <em>COA pending</em> to its tested purity, and the origin badge is updated if the documents change it.</p></div>
+  </div>
+
+  <p class="eyebrow" id="simulator">Simulator</p>
+  <h2>Live COA upload simulator</h2>
+  <p class="sect-sub">The admin / vendor submission flow. Pick a vendor and product, enter the lab results and attach the COA: the matching rows on the price list, the Suppliers directory and the audit table above update immediately.</p>
+  <div class="sim-panel">
+    <div class="sim-side">
+      <h3>Try it</h3>
+      <ol>
+        <li>Pick a vendor marked <strong>COA pending</strong>, for example one in the audit table above.</li>
+        <li>Choose the compound and size, the lab, and enter the <strong>HPLC purity</strong>, lot # and test date.</li>
+        <li>Optionally change the <strong>origin badge</strong> and attach the COA file (PDF, PNG or JPG).</li>
+        <li>Press <strong>Publish to row</strong>, then open the price list: that row now shows a verified purity bar.</li>
+      </ol>
+      <p class="dppo-note">Simulator data is saved in this browser only. Nothing is uploaded or shown to other visitors, and "Clear all simulator data" resets everything.</p>
+    </div>
+    <div class="sim-mount" id="simMount"></div>
+  </div>
+
+  <p class="ruo">Research use only &middot; Not for human or animal consumption &middot; Not medical advice</p>
+  <p class="dp-foot-links"><a href="/privacy">Privacy</a> &middot; <a href="/privacy#your-choice" data-dp-cookie-settings>Cookie settings</a> &middot; <a href="/suppliers">Suppliers directory</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PO = window.DPPO;
+  if (!PO) return;
+  var esc = PO.esc;
+  var vendors = Object.keys(PO.AUDIT).sort(function(a, b){ return a.localeCompare(b); });
+  var EXAMPLES = { verified: 'Prism Labs', vendor: 'AminoVault', pending: 'Backroad Aminos' };
+
+  // Hero flags
+  document.getElementById('heroFlags').innerHTML = ['us', 'cn_us', 'cn', 'eu'].map(function(o){ return PO.originPill(o); }).join('');
+
+  function buildStats(){
+    var s = PO.stats();
+    var listed = s.tier.listed + s.tier.vendor;
+    var pending = s.tier.pending + s.tier.on_request;
+    var split = PO.ORIGIN_ORDER.filter(function(o){ return s.origin[o]; }).map(function(o){
+      return '<span class="c-' + o + '" style="width:' + (s.origin[o] / s.total * 100).toFixed(2) + '%" title="' + esc(PO.ORIGINS[o].label) + ': ' + s.origin[o] + '"></span>';
+    }).join('');
+    var legend = PO.ORIGIN_ORDER.filter(function(o){ return s.origin[o]; }).map(function(o){
+      return '<span><i class="c-' + o + '"></i>' + esc(PO.ORIGINS[o].label) + ' &middot; ' + s.origin[o] + '</span>';
+    }).join('');
+    document.getElementById('guideStats').innerHTML =
+      '<div class="g-stat"><div class="g-stat-num">' + s.total + '</div><div class="g-stat-label">Vendors audited</div></div>' +
+      '<div class="g-stat"><div class="g-stat-num">' + s.tier.verified + '</div><div class="g-stat-label">3rd-party lab verified</div></div>' +
+      '<div class="g-stat"><div class="g-stat-num amber">' + listed + '</div><div class="g-stat-label">Listed / vendor COA only</div></div>' +
+      '<div class="g-stat"><div class="g-stat-num slate">' + pending + '</div><div class="g-stat-label">COA pending &middot; outreach sent</div></div>' +
+      '<div class="g-split"><div class="g-split-bar" role="img" aria-label="Origin split across audited vendors">' + split + '</div><div class="g-split-legend">' + legend + '</div></div>';
+    var sub = document.getElementById('auditSub');
+    if (sub) sub.innerHTML = 'Initial origin and 3rd-party COA audit of all ' + s.total + ' tracked suppliers (' + esc(PO.AUDIT_META.audited || '') + '). It is the starting point for the badges and bars on the site. Click a purity bar or vendor name to open its dossier.';
+  }
+
+  function buildOrigins(){
+    var s = PO.stats();
+    document.getElementById('originCards').innerHTML = PO.ORIGIN_ORDER.map(function(o){
+      var d = PO.ORIGINS[o];
+      return '<article class="origin-card reveal is-visible">' +
+        '<div class="origin-card-top">' + PO.originPill(o) + '<span class="origin-count">' + s.origin[o] + ' vendor' + (s.origin[o] === 1 ? '' : 's') + '</span></div>' +
+        '<h3>' + esc(d.title.charAt(0).toUpperCase() + d.title.slice(1)) + '</h3>' +
+        '<p>' + esc(d.def) + '</p><p>' + esc(d.rule) + '</p>' +
+        '<dl><dt>Raw API</dt><dd>' + esc(d.api) + '</dd><dt>Finished vial</dt><dd>' + esc(d.vial) + '</dd></dl>' +
+        '</article>';
+    }).join('');
+  }
+
+  function buildTiers(){
+    var cards = [
+      { tier: 'verified', color: '#10B981', title: '3rd-Party Lab Verified',
+        body: 'Green bar. Shows the verified purity %, the independent lab and the lot / test details. A lighter band shows the spread when we only hold the vendor\u2019s range.' },
+      { tier: 'vendor', color: '#F59E0B', title: 'Vendor / In-House COA Only',
+        body: 'Amber bar. The vendor reports purity on its own sheet, clearly labelled as not yet backed by an independent 3rd-party lab report.' },
+      { tier: 'pending', color: '#64748B', title: 'COA Pending \u00b7 Outreach Sent',
+        body: 'Muted, striped bar reading \u201cCOA Pending \u2014 Purity Sheet Requested\u201d, so you can see the vendor is in active purity tracking rather than missing data.' },
+    ];
+    document.getElementById('tierCards').innerHTML = cards.map(function(c){
+      var v = EXAMPLES[c.tier];
+      return '<article class="tier-card">' +
+        '<h3><i style="background:' + c.color + '"></i>' + esc(c.title) + '</h3><p>' + esc(c.body) + '</p>' +
+        '<div class="tier-sample"><div class="tier-sample-name">' + esc(v) + PO.originBadge(v) + '</div>' + PO.purityBlock(v, null) + '</div>' +
+        '<span class="eg">Live example from the audit</span></article>';
+    }).join('');
+  }
+
+  // Audit table + filters
+  var activeOrigin = 'all', activeTier = 'all';
+  function chip(group, key, label, on){
+    return '<button type="button" class="achip" data-group="' + group + '" data-key="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+  }
+  function buildChips(){
+    var s = PO.stats();
+    document.getElementById('originChips').innerHTML = chip('origin', 'all', 'All origins', activeOrigin === 'all') + ' ' +
+      PO.ORIGIN_ORDER.filter(function(o){ return s.origin[o]; }).map(function(o){
+        return chip('origin', o, PO.ORIGINS[o].label + ' (' + s.origin[o] + ')', activeOrigin === o);
+      }).join(' ');
+    document.getElementById('tierChips').innerHTML = chip('tier', 'all', 'All COA states', activeTier === 'all') + ' ' +
+      PO.TIER_ORDER.filter(function(t){ return s.tier[t]; }).map(function(t){
+        return chip('tier', t, PO.TIERS[t].short + ' (' + s.tier[t] + ')', activeTier === t);
+      }).join(' ');
+  }
+  function buildTable(){
+    var q = document.getElementById('auditSearch').value.trim().toLowerCase();
+    var rows = vendors.filter(function(v){
+      var a = PO.AUDIT[v];
+      if (activeOrigin !== 'all' && PO.originKey(v) !== activeOrigin) return false;
+      if (activeTier !== 'all' && PO.tierKey(v) !== activeTier) return false;
+      if (q && (v + ' ' + (a.labs || []).join(' ') + ' ' + (a.notes || '')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var body = document.getElementById('auditBody');
+    body.innerHTML = rows.length ? rows.map(function(v){
+      var a = PO.AUDIT[v];
+      var n = PO.skuCount(v);
+      return '<tr>' +
+        '<td class="a-num">' + (vendors.indexOf(v) + 1) + '</td>' +
+        '<td class="a-vendor"><a href="#" data-dppo-dossier data-v="' + esc(v) + '">' + esc(v) + '</a></td>' +
+        '<td class="a-origin">' + PO.originBadge(v) + '</td>' +
+        '<td>' + PO.tierChip(v) + (n ? ' <span class="dppo-sim-tag" title="SKU COAs submitted with the simulator">+' + n + ' sim</span>' : '') + '</td>' +
+        '<td class="a-purity">' + PO.purityBlock(v, null) + '</td>' +
+        '<td class="a-notes">' + esc(a.notes || '') + '</td>' +
+        '</tr>';
+    }).join('') : '<tr><td colspan="6" class="a-empty">No vendors match those filters.</td></tr>';
+    document.getElementById('auditCount').textContent = rows.length + ' of ' + vendors.length + ' vendors';
+  }
+  document.querySelector('.audit-tools').addEventListener('click', function(e){
+    var b = e.target.closest('.achip');
+    if (!b) return;
+    if (b.dataset.group === 'origin') activeOrigin = b.dataset.key; else activeTier = b.dataset.key;
+    buildChips();
+    buildTable();
+  });
+  document.getElementById('auditSearch').addEventListener('input', buildTable);
+
+  function buildAll(){
+    buildStats();
+    buildOrigins();
+    buildTiers();
+    buildChips();
+    buildTable();
+  }
+  buildAll();
+  PO.mountSimulator(document.getElementById('simMount'), { vendor: 'Backroad Aminos' });
+  window.addEventListener('dppo-change', buildAll);
+})();
+</script>
+<script src="/site-motion.js?v=2" defer></script>
+<script src="/ga-consent.js" defer></script>
+</body>
+</html>
