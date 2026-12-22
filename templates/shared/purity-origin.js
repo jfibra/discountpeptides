@@ -105,6 +105,17 @@
     if (hasPageConfig()) return VENDOR_CONFIG[vendor] || {};
     return (EXT_CONFIG && EXT_CONFIG[vendor]) || {};
   }
+  // Prices use the vendor's own currency (vendor_config `currency`, USD when
+  // absent), formatted like the price rows' fmtMoney: never converted.
+  var CURRENCY_PREFIX = { USD: '$', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$', EUR: '\u20ac', GBP: '\u00a3' };
+  function vendorCurrency(vendor) {
+    return String(vendorConfig(vendor).currency || 'USD').toUpperCase();
+  }
+  function fmtMoney(v, vendor) {
+    var cur = vendorCurrency(vendor);
+    var prefix = CURRENCY_PREFIX[cur];
+    return prefix ? prefix + Number(v).toFixed(2).replace(/\.00$/, '') : cur + ' ' + Number(v).toFixed(2);
+  }
   // Pages without VENDOR_CONFIG (the guide page) load it for the dossier's
   // shipping region and code fields.
   function loadConfig() {
@@ -329,7 +340,7 @@
     var basis = r.info.basis === 'range'
       ? fmtPct(r.purity) + ', the low end of the vendor\u2019s 3rd-party range'
       : fmtPct(r.purity) + ' (vendor-wide 3rd-party figure)';
-    return '<span class="per-mg dppo-pure-mg" title="Price \u00f7 (mg \u00d7 purity), at ' + esc(basis) + '">$' + r.value.toFixed(2) + '/pure mg</span>';
+    return '<span class="per-mg dppo-pure-mg" title="Price \u00f7 (mg \u00d7 purity), at ' + esc(basis) + '">' + esc(fmtMoney(r.value, vendor)) + '/pure mg</span>';
   }
   function tierChip(vendor) {
     var t = tierKey(vendor);
@@ -449,10 +460,11 @@
       var perMg = '';
       var pm = price != null ? pureMgValue(vendor, item, price) : null;
       if (price != null && item.amount_mg > 0 && !/[\/+]/.test(item.size || '')) {
-        perMg = ' \u00b7 $' + (price / item.amount_mg).toFixed(2) + '/mg' + (pm ? ' \u00b7 <strong>$' + pm.value.toFixed(2) + '/pure mg</strong>' : '');
+        perMg = ' \u00b7 ' + esc(fmtMoney(price / item.amount_mg, vendor)) + '/mg' +
+          (pm ? ' \u00b7 <strong>' + esc(fmtMoney(pm.value, vendor)) + '/pure mg</strong>' : '');
       }
       html += '<section class="dppo-sec"><h3>Compound &amp; strength</h3><div class="dppo-compound"><strong>' + esc(item.peptide) +
-        ' (' + esc(item.size) + ')</strong><span>' + esc(item.format) + (price != null ? ' \u00b7 list $' + Number(price).toFixed(2) : '') + perMg + '</span></div></section>';
+        ' (' + esc(item.size) + ')</strong><span>' + esc(item.format) + (price != null ? ' \u00b7 list ' + esc(fmtMoney(price, vendor)) : '') + perMg + '</span></div></section>';
     } else {
       html += '<section class="dppo-sec"><h3>Scope</h3><div class="dppo-compound"><strong>Vendor-wide catalog roll-up</strong>' +
         '<span>Open a vendor row on the price list to see one compound and strength.</span></div></section>';
