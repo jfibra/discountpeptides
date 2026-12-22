@@ -24,10 +24,10 @@ deployments (see the Deployments tab) but the test domain keeps showing producti
 ## Purity, origin & COA module
 
 - `data/vendor_audit.json` — origin tier, COA status, labs and purity range for every vendor (the 68-vendor audit).
-- `templates/shared/purity-origin.{js,css}` — origin badges, 95–100% purity bars, the COA dossier drawer and the
-  COA upload simulator. `lib/legacy-page.ts` injects them into every legacy page ahead of the page's own scripts.
+- `templates/shared/purity-origin.{js,css}` — origin badges (with the "About origin" tooltip), 95–100% purity bars
+  and the COA dossier drawer. `lib/legacy-page.ts` injects them into every legacy page ahead of the page's own scripts.
+  The client-approved "About origin" wording lives in one constant, `ABOUT_ORIGIN`, in purity-origin.js.
 - `/origin-coa-guide` (`templates/origin-coa-guide.html`) — the public Origin & COA Verification Guide.
-- The upload simulator stores submissions in the visitor's own browser (localStorage) only; nothing is uploaded.
 
 ## Getting Started
 

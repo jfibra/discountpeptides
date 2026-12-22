@@ -807,7 +807,7 @@ function supplierCardHtml(name){
         ${reviewsBtn}
       </div>
       <div class="sc-pills">${pills.join('')}</div>
-      ${PO ? PO.supplierRollup(name, productCount) : ''}
+      ${PO ? PO.supplierRollup(name) : ''}
       <div class="sc-rows">${rows.join('')}${reviewsPanel}</div>
       <div class="sc-actions">
         ${visitBtn}
@@ -936,8 +936,6 @@ async function init(){
   applyFilters();
 }
 init();
-// COA upload simulator (purity-origin.js): redraw roll-ups and badges.
-window.addEventListener('dppo-change', () => { buildSuppliers(); applyFilters(); });
 window.addEventListener('dp-members', (e) => {
   if (!e.detail || !e.detail.sales) return;
   VENDOR_SALES = e.detail.vendor_sales || {};

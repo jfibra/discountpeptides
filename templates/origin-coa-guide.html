@@ -144,14 +144,11 @@
   @media (max-width:960px){ .steps{grid-template-columns:repeat(2, minmax(0,1fr));} }
   @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
 
-  /* Simulator */
-  .sim-panel{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:20px; align-items:start;}
-  .sim-side{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:20px;}
-  .sim-side h3{font-family:'Dosis', sans-serif; font-weight:700; font-size:20px; margin:0 0 8px;}
-  .sim-side ol{margin:0; padding-left:20px; font-size:13.5px; line-height:1.65; color:var(--ink-soft);}
-  .sim-side ol strong{color:var(--ink);}
-  .sim-mount{background:var(--paper-raised); border:1px solid var(--rule-strong); border-radius:14px; padding:20px;}
-  @media (max-width:900px){ .sim-panel{grid-template-columns:1fr;} }
+  /* About origin panel */
+  .about-origin-slot{margin-top:22px;}
+  .about-origin-slot .dppo-about{padding:16px 20px 17px; scroll-margin-top:120px;}
+  .about-origin-slot .dppo-about-title{font-size:15px;}
+  .about-origin-slot .dppo-about-text{font-size:16px;}
 
   .ruo{font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--amber); margin-top:56px; padding-top:24px; border-top:1px solid var(--rule);}
   .dp-foot-links{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-top:14px;}
@@ -192,12 +189,14 @@
     <p>Many research peptide companies say "Made in USA" because they ship from a US warehouse or freeze-dry imported powder at home. This is how Discount Peptides classifies every vendor's supply chain honestly, and how lot-specific certificates of analysis (COAs) get onto the price list.</p>
     <div class="hero-actions">
       <a class="g-btn" href="#audit">See the vendor audit</a>
-      <a class="g-btn ghost" href="#simulator">Submit a COA</a>
+      <a class="g-btn ghost" href="#about-origin">About origin</a>
     </div>
     <div class="hero-flags" id="heroFlags" aria-hidden="true"></div>
   </section>
 
   <div class="g-stats reveal" id="guideStats" aria-label="Audit summary"></div>
+
+  <div class="about-origin-slot" id="aboutOriginSlot"></div>
 
   <p class="eyebrow">Origin</p>
   <h2>Shipping, finishing and synthesis are three different things</h2>
@@ -278,23 +277,6 @@
     <div class="step"><span class="step-num">02</span><h3>Batch COA request</h3><p>We ask for lot-specific HPLC and mass-spec reports for the products listed here, not a generic sample sheet.</p></div>
     <div class="step"><span class="step-num">03</span><h3>Lab verification</h3><p>Reports are checked against the issuing lab using the lot number and verification key where the lab offers one.</p></div>
     <div class="step"><span class="step-num">04</span><h3>Publish to the row</h3><p>The vendor's row moves from <em>COA pending</em> to its tested purity, and the origin badge is updated if the documents change it.</p></div>
-  </div>
-
-  <p class="eyebrow" id="simulator">Simulator</p>
-  <h2>Live COA upload simulator</h2>
-  <p class="sect-sub">The admin / vendor submission flow. Pick a vendor and product, enter the lab results and attach the COA: the matching rows on the price list, the Suppliers directory and the audit table above update immediately.</p>
-  <div class="sim-panel">
-    <div class="sim-side">
-      <h3>Try it</h3>
-      <ol>
-        <li>Pick a vendor marked <strong>COA pending</strong>, for example one in the audit table above.</li>
-        <li>Choose the compound and size, the lab, and enter the <strong>HPLC purity</strong>, lot # and test date.</li>
-        <li>Optionally change the <strong>origin badge</strong> and attach the COA file (PDF, PNG or JPG).</li>
-        <li>Press <strong>Publish to row</strong>, then open the price list: that row now shows a verified purity bar.</li>
-      </ol>
-      <p class="dppo-note">Simulator data is saved in this browser only. Nothing is uploaded or shown to other visitors, and "Clear all simulator data" resets everything.</p>
-    </div>
-    <div class="sim-mount" id="simMount"></div>
   </div>
 
   <p class="ruo">Research use only &middot; Not for human or animal consumption &middot; Not medical advice</p>
@@ -392,12 +374,11 @@
     var body = document.getElementById('auditBody');
     body.innerHTML = rows.length ? rows.map(function(v){
       var a = PO.AUDIT[v];
-      var n = PO.skuCount(v);
       return '<tr>' +
         '<td class="a-num">' + (vendors.indexOf(v) + 1) + '</td>' +
         '<td class="a-vendor"><a href="#" data-dppo-dossier data-v="' + esc(v) + '">' + esc(v) + '</a></td>' +
         '<td class="a-origin">' + PO.originBadge(v) + '</td>' +
-        '<td>' + PO.tierChip(v) + (n ? ' <span class="dppo-sim-tag" title="SKU COAs submitted with the simulator">+' + n + ' sim</span>' : '') + '</td>' +
+        '<td>' + PO.tierChip(v) + '</td>' +
         '<td class="a-purity">' + PO.purityBlock(v, null) + '</td>' +
         '<td class="a-notes">' + esc(a.notes || '') + '</td>' +
         '</tr>';
@@ -420,9 +401,8 @@
     buildChips();
     buildTable();
   }
+  document.getElementById('aboutOriginSlot').innerHTML = PO.aboutOriginHtml({ id: 'about-origin' });
   buildAll();
-  PO.mountSimulator(document.getElementById('simMount'), { vendor: 'Backroad Aminos' });
-  window.addEventListener('dppo-change', buildAll);
 })();
 </script>
 <script src="/site-motion.js?v=2" defer></script>

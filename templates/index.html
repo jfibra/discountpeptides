@@ -2963,10 +2963,6 @@ if (COMPOUND_SLUG){
 
 render();
 
-// A COA submitted with the upload simulator (purity-origin.js) redraws the rows,
-// so the vendor's bar moves from "COA pending" to its new purity straight away.
-window.addEventListener('dppo-change', () => render());
-
 // ---------- Trust strip ----------
 // Every number here is computed from real data, not hardcoded — so it never
 // goes stale as vendors and products get added.

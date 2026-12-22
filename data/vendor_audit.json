@@ -48,7 +48,7 @@
     "Lyra Vital": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
     "Midwest Peptide": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
     "Mindful Peptides": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
-    "Molequa": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
+    "Molequa": { "origin": "eu", "coa": "pending", "notes": "US domestic; batch COAs requested" },
     "MsAmino": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
     "Nura Peptide": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
     "Offline Peptides": { "origin": "cn_us", "coa": "pending", "notes": "US domestic; batch COAs requested" },
