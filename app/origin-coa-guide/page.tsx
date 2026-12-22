@@ -6,9 +6,9 @@ import { buildMetadata, resolveSeo } from "@/lib/mydailykit";
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await resolveSeo("/origin-coa-guide");
   return buildMetadata(seo, {
-    title: "Origin & COA Verification Guide — Discount Peptides",
+    title: "Origin & COA Guide — Discount Peptides",
     description:
-      "How Discount Peptides classifies US-Made, CN API · US Vial, CN-Made and EU-Made research peptide vendors, how the 95–100% purity bars work, and the origin & COA audit of every tracked supplier.",
+      "How Discount Peptides labels research peptide vendors as US-Made, CN API · US Vial, CN-Made or EU-Made (our assumption from public info), how the 95–100% purity bars work, and how to check a vendor's COA.",
     path: "/origin-coa-guide",
   });
 }

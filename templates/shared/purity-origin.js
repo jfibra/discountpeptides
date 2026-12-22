@@ -32,8 +32,8 @@
       label: 'US-Made', flags: ['us'],
       title: 'US-Made (synthesized & lyophilized in the US)',
       def: 'Domestically synthesized/compounded in the US.',
-      rule: 'Requires domestic batch synthesis and lyophilization documentation on file.',
-      api: 'US synthesis (documented)', vial: 'US lyophilization & fill',
+      rule: 'Our assumption from public info, not confirmed by the vendor. Ask the seller for their COA to check.',
+      api: 'US synthesis (assumed)', vial: 'US lyophilization & fill (assumed)',
     },
     cn_us: {
       label: 'CN API \u00b7 US Vial', flags: ['cn', 'us'],
@@ -59,20 +59,22 @@
     pending: {
       label: 'Origin Pending', flags: ['pending'],
       title: 'Origin pending',
-      def: 'Origin not yet confirmed; outreach/verification pending.',
-      rule: 'An origin disclosure questionnaire has been sent to the vendor.',
+      def: 'Not enough public info to assume an origin yet.',
+      rule: 'Ask the seller where the raw API is made and where the vials are filled.',
       api: 'Not yet disclosed', vial: 'Not yet disclosed',
     },
   };
   var ORIGIN_ORDER = ['us', 'cn_us', 'cn', 'eu', 'pending'];
   var SHIPPING_CAVEAT = 'Domestic shipping alone does not prove US raw-API synthesis without batch/origin verification.';
+  // The US-shipping warning only makes sense for origins that involve the US.
+  var SHIPPING_CAVEAT_ORIGINS = { us: true, cn_us: true };
 
   var TIERS = {
     verified: { label: '3rd-Party Lab Verified', short: '3rd-party verified' },
     listed: { label: '3rd-Party COAs Listed', short: '3rd-party listed' },
     vendor: { label: 'Vendor / In-House COA Only', short: 'Vendor COA only' },
     on_request: { label: 'COA on Request', short: 'COA on request' },
-    pending: { label: 'COA Pending \u00b7 Outreach Sent', short: 'COA pending' },
+    pending: { label: 'COA not on file \u2014 ask the seller', short: 'COA not on file' },
   };
   var TIER_ORDER = ['verified', 'listed', 'vendor', 'on_request', 'pending'];
 
@@ -212,11 +214,11 @@
         return (val ? '<span class="dppo-p-val dppo-amber">' + esc(val) + ' Purity</span><span class="dppo-p-sep">\u00b7</span>' : '') +
           '<span class="dppo-p-tag">Vendor COA only \u00b7 not 3rd-party verified</span>';
       case 'listed':
-        return '<span class="dppo-p-tag">3rd-party COAs listed \u00b7 lot keys requested</span>';
+        return '<span class="dppo-p-tag">3rd-party COAs listed \u00b7 no lot keys on file</span>';
       case 'on_request':
         return '<span class="dppo-p-tag">COA on request \u00b7 no public archive</span>';
       default:
-        return '<span class="dppo-p-tag">COA Pending \u2014 Purity Sheet Requested</span>';
+        return '<span class="dppo-p-tag">COA not on file \u2014 ask the seller</span>';
     }
   }
   function barHtml(info, detailed) {
@@ -255,28 +257,28 @@
         return {
           left: '<span class="dppo-p-val dppo-amber">' + (val ? esc(val) : 'Vendor / In-House COA') + '</span>',
           chip: '<span class="dppo-chip dppo-chip-warn">In-house sheet \u00b7 not 3rd-party</span>',
-          foot: '3rd-party report requested',
+          foot: 'No 3rd-party report on file',
           cta: 'Inspect COA \u2192',
         };
       case 'listed':
         return {
           left: '<span class="dppo-p-val">3rd-Party COAs Listed</span>',
           chip: '<span class="dppo-chip dppo-chip-ok">Public COA data indexed</span>',
-          foot: 'Direct lot verification keys requested',
+          foot: 'No lot verification keys on file',
           cta: 'Inspect COA \u2192',
         };
       case 'on_request':
         return {
           left: '<span class="dppo-p-val dppo-muted">COA on Request</span>',
           chip: '<span class="dppo-chip">No public archive</span>',
-          foot: 'Purity sheet requested from vendor',
+          foot: 'Ask the seller for the purity sheet',
           cta: 'COA status \u2192',
         };
       default:
         return {
-          left: '<span class="dppo-p-val dppo-muted">COA Pending \u00b7 Request Sent</span>',
-          chip: '<span class="dppo-chip">\u2709 Sheet Requested</span>',
-          foot: 'Awaiting HPLC/MS submission',
+          left: '<span class="dppo-p-val dppo-muted">COA not on file</span>',
+          chip: '<span class="dppo-chip">Ask the seller</span>',
+          foot: 'No HPLC/MS report on file',
           cta: 'COA status \u2192',
         };
     }
@@ -321,7 +323,7 @@
   function pureMgHtml(vendor, item, price, opts) {
     var r = pureMgValue(vendor, item, price);
     if (!r) {
-      if (opts && opts.showPending && item && item.amount_mg > 0) return '<span class="per-mg dppo-pure-mg is-pending">Pure $/mg pending COA</span>';
+      if (opts && opts.showPending && item && item.amount_mg > 0) return '<span class="per-mg dppo-pure-mg is-pending">Pure $/mg needs a COA</span>';
       return '';
     }
     var basis = r.info.basis === 'range'
@@ -340,7 +342,7 @@
     var headVal = info.tier === 'verified' ? esc(purityValueLabel(info))
       : info.tier === 'vendor' ? 'In-house only'
         : info.tier === 'listed' ? 'Listed'
-          : info.tier === 'on_request' ? 'On request' : 'Pending';
+          : info.tier === 'on_request' ? 'On request' : 'Not on file';
     return '<div class="dppo-rollup dppo-t-' + info.tier + '">' +
       '<div class="dppo-rollup-head"><span>Catalog purity</span><strong>' + headVal + '</strong></div>' +
       barHtml(info, false) +
@@ -488,7 +490,8 @@
     html += '<section class="dppo-sec">' + aboutOriginHtml() + '</section>';
     html += '<section class="dppo-sec"><h3>Origin &amp; fulfillment</h3>' +
       '<div class="dppo-origin-card">' + originBadge(vendor, { noHelp: true }) +
-      '<p>' + esc(odef.def) + ' ' + esc(odef.rule) + '</p><p class="dppo-tip-caveat">' + esc(SHIPPING_CAVEAT) + '</p></div>' +
+      '<p>' + esc(odef.def) + ' ' + esc(odef.rule) + '</p>' +
+      (SHIPPING_CAVEAT_ORIGINS[originKey(vendor)] ? '<p class="dppo-tip-caveat">' + esc(SHIPPING_CAVEAT) + '</p>' : '') + '</div>' +
       '<dl class="dppo-fields">' +
       field('Raw material (API)', esc(odef.api)) +
       field('Finished vial', esc(odef.vial)) +

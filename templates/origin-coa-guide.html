@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Origin &amp; COA Verification Guide — Discount Peptides</title>
-<meta name="description" content="How Discount Peptides classifies US-Made, CN API · US Vial, CN-Made and EU-Made research peptide vendors, how the 95–100% purity bars work, and the origin & COA audit of every tracked supplier.">
+<title>Origin &amp; COA Guide — Discount Peptides</title>
+<meta name="description" content="How Discount Peptides labels research peptide vendors as US-Made, CN API · US Vial, CN-Made or EU-Made (our assumption from public info), how the 95–100% purity bars work, and how to check a vendor&#39;s COA.">
 <link rel="canonical" href="https://discountspeptides.com/origin-coa-guide">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,7 +135,7 @@
   .a-notes{color:var(--ink-soft); font-size:12.5px; line-height:1.45; min-width:240px;}
   .a-empty{padding:28px; text-align:center; color:var(--ink-muted); font-family:'IBM Plex Mono', monospace; font-size:12px;}
 
-  /* Outreach steps */
+  /* Check-it-yourself steps */
   .steps{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;}
   .step{background:var(--paper-raised); border:1px solid var(--rule); border-radius:14px; padding:18px;}
   .step-num{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; color:var(--sage);}
@@ -161,7 +161,7 @@
 <div class="wrap">
   <header class="bc-sub-header bc-sticky-nav">
     <div class="bc-sub-announce">
-      <span><strong>Origin &amp; COA Verification</strong> &middot; Where each vendor's peptides are made, and how their purity is checked</span>
+      <span><strong>Origin &amp; COA Guide</strong> &middot; Where each vendor's peptides are likely made, and how to check their purity</span>
     </div>
     <div class="bc-sub-bar">
       <a href="/" class="bc-sub-brand">
@@ -184,9 +184,9 @@
 
   <div class="guide">
   <section class="bc-page-hero hero-origin reveal" aria-labelledby="guideHeroTitle">
-    <div class="bc-page-hero-kicker">Editorial &amp; Verification Protocol</div>
-    <h1 id="guideHeroTitle">How we verify Chinese vs. American origin &amp; collect vendor purity sheets</h1>
-    <p>Many research peptide companies say "Made in USA" because they ship from a US warehouse or freeze-dry imported powder at home. This is how Discount Peptides classifies every vendor's supply chain honestly, and how lot-specific certificates of analysis (COAs) get onto the price list.</p>
+    <div class="bc-page-hero-kicker">Origin &amp; COA guide</div>
+    <h1 id="guideHeroTitle">How we label Chinese vs. American origin &amp; how to check a vendor's purity sheets</h1>
+    <p>Many research peptide companies say "Made in USA" because they ship from a US warehouse or freeze-dry imported powder at home. This is how Discount Peptides labels each vendor's origin from public info (our assumption, not confirmed by the vendor), and how lot-specific certificates of analysis (COAs) show on the price list.</p>
     <div class="hero-actions">
       <a class="g-btn" href="#audit">See the vendor audit</a>
       <a class="g-btn ghost" href="#about-origin">About origin</a>
@@ -221,7 +221,7 @@
       <span class="q">Ask: where does the order ship from?</span>
     </li>
   </ol>
-  <p class="caveat"><strong>Our rule:</strong> domestic shipping alone does not prove US raw-API synthesis. A vendor is only listed as US-Made when batch synthesis and lyophilization documentation is on file.</p>
+  <p class="caveat"><strong>Keep in mind:</strong> domestic shipping alone does not prove US raw-API synthesis. Our origin badges are assumptions based on public info, not confirmed by the vendor. Ask the seller for their COA and where each lot was made.</p>
 
   <p class="eyebrow">Classifications</p>
   <h2>The origin badges on every vendor row</h2>
@@ -230,13 +230,13 @@
 
   <p class="eyebrow">Purity</p>
   <h2>The 95–100% purity bar</h2>
-  <p class="sect-sub">Every vendor offer carries a purity bar scaled from <strong>95.0% to 100.0%</strong>, so a 98.6% and a 99.8% result look visibly different. A row is never left blank: until a COA is on file, the bar shows where the vendor stands in our outreach.</p>
+  <p class="sect-sub">Every vendor offer carries a purity bar scaled from <strong>95.0% to 100.0%</strong>, so a 98.6% and a 99.8% result look visibly different. A row is never left blank: until a COA is on file, the bar says so.</p>
   <div class="tier-grid" id="tierCards"></div>
   <p class="pure-mg-note"><strong style="color:var(--ink)">Purity-adjusted price.</strong> For 3rd-party verified rows we also show <code>$ / pure mg</code> = price &divide; (mg &times; purity). Where we only hold a vendor-wide range, it uses the <em>low end</em> of that range, so the figure is conservative. Click any purity bar to open that vendor's COA dossier.</p>
 
   <p class="eyebrow">Reading a COA</p>
   <h2>What a complete COA dossier contains</h2>
-  <p class="sect-sub">These are the fields we ask vendors for, and what the dossier drawer shows for each row. Anything a vendor hasn't provided is marked <em>Not on file</em> rather than guessed.</p>
+  <p class="sect-sub">These are the fields a complete COA should have, and what the dossier drawer shows for each row. Anything a vendor hasn't provided is marked <em>Not on file</em> rather than guessed.</p>
   <div class="coa-grid reveal">
     <div class="coa-item"><h3>HPLC purity <span>%</span></h3><p>Share of the sample that is the target peptide, by high-performance liquid chromatography. Drives the purity bar.</p></div>
     <div class="coa-item"><h3>LC-MS identity <span>PASS / FAIL</span></h3><p>Mass spectrometry confirms the molecule is the one on the label. High purity of the wrong compound still fails.</p></div>
@@ -269,14 +269,14 @@
     </table>
   </div>
 
-  <p class="eyebrow">Outreach</p>
-  <h2>How we collect vendor purity sheets</h2>
-  <p class="sect-sub">Every vendor marked <em>COA pending</em> is in active outreach, not missing data.</p>
+  <p class="eyebrow">Check it yourself</p>
+  <h2>How to check a vendor before you buy</h2>
+  <p class="sect-sub">A vendor marked <em>COA not on file</em> has no COA on file with us. Ask the seller for one.</p>
   <div class="steps reveal">
-    <div class="step"><span class="step-num">01</span><h3>Origin questionnaire</h3><p>Each vendor gets an origin disclosure questionnaire: where the raw API is synthesized, and where vials are filled and lyophilized.</p></div>
-    <div class="step"><span class="step-num">02</span><h3>Batch COA request</h3><p>We ask for lot-specific HPLC and mass-spec reports for the products listed here, not a generic sample sheet.</p></div>
-    <div class="step"><span class="step-num">03</span><h3>Lab verification</h3><p>Reports are checked against the issuing lab using the lot number and verification key where the lab offers one.</p></div>
-    <div class="step"><span class="step-num">04</span><h3>Publish to the row</h3><p>The vendor's row moves from <em>COA pending</em> to its tested purity, and the origin badge is updated if the documents change it.</p></div>
+    <div class="step"><span class="step-num">01</span><h3>Ask where it's made</h3><p>Ask the seller where the raw API is synthesized, and where the vials are filled and lyophilized.</p></div>
+    <div class="step"><span class="step-num">02</span><h3>Ask for the batch COA</h3><p>Ask for lot-specific HPLC and mass-spec reports for the product you're buying, not a generic sample sheet.</p></div>
+    <div class="step"><span class="step-num">03</span><h3>Check it with the lab</h3><p>Look the report up on the issuing lab's own site using the lot number and verification key, where the lab offers one.</p></div>
+    <div class="step"><span class="step-num">04</span><h3>Match the lot</h3><p>Check that the lot number on the COA matches the vial you receive.</p></div>
   </div>
 
   <p class="ruo">Research use only &middot; Not for human or animal consumption &middot; Not medical advice</p>
@@ -309,7 +309,7 @@
       '<div class="g-stat"><div class="g-stat-num">' + s.total + '</div><div class="g-stat-label">Vendors audited</div></div>' +
       '<div class="g-stat"><div class="g-stat-num">' + s.tier.verified + '</div><div class="g-stat-label">3rd-party lab verified</div></div>' +
       '<div class="g-stat"><div class="g-stat-num amber">' + listed + '</div><div class="g-stat-label">Listed / vendor COA only</div></div>' +
-      '<div class="g-stat"><div class="g-stat-num slate">' + pending + '</div><div class="g-stat-label">COA pending &middot; outreach sent</div></div>' +
+      '<div class="g-stat"><div class="g-stat-num slate">' + pending + '</div><div class="g-stat-label">COA not on file</div></div>' +
       '<div class="g-split"><div class="g-split-bar" role="img" aria-label="Origin split across audited vendors">' + split + '</div><div class="g-split-legend">' + legend + '</div></div>';
     var sub = document.getElementById('auditSub');
     if (sub) sub.innerHTML = 'Initial origin and 3rd-party COA audit of all ' + s.total + ' tracked suppliers (' + esc(PO.AUDIT_META.audited || '') + '). It is the starting point for the badges and bars on the site. Click a purity bar or vendor name to open its dossier.';
@@ -334,8 +334,8 @@
         body: 'Green bar. Shows the verified purity %, the independent lab and the lot / test details. A lighter band shows the spread when we only hold the vendor\u2019s range.' },
       { tier: 'vendor', color: '#F59E0B', title: 'Vendor / In-House COA Only',
         body: 'Amber bar. The vendor reports purity on its own sheet, clearly labelled as not yet backed by an independent 3rd-party lab report.' },
-      { tier: 'pending', color: '#64748B', title: 'COA Pending \u00b7 Outreach Sent',
-        body: 'Muted, striped bar reading \u201cCOA Pending \u2014 Purity Sheet Requested\u201d, so you can see the vendor is in active purity tracking rather than missing data.' },
+      { tier: 'pending', color: '#64748B', title: 'COA Not on File',
+        body: 'Muted, striped bar reading \u201cCOA not on file \u2014 ask the seller\u201d. No purity figure is shown until a COA is on file.' },
     ];
     document.getElementById('tierCards').innerHTML = cards.map(function(c){
       var v = EXAMPLES[c.tier];
