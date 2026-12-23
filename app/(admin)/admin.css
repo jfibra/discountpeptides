@@ -170,3 +170,7 @@ details.a-details > summary { cursor: pointer; color: var(--a-accent); font-weig
 .a-media img { width: 100%; height: 110px; object-fit: contain; background: #f6f8f7; border-radius: 6px; }
 .a-media figcaption { font-size: 11.5px; color: var(--a-muted); word-break: break-all; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ---------- inline action buttons (reviews, subscribers) ---------- */
+.a-inline-action { display: inline-flex; align-items: center; gap: 6px; }
+.a-inline-action .a-err { color: var(--a-danger); font-size: 12px; font-weight: 500; }

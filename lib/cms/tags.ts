@@ -4,6 +4,7 @@ export const CMS_TAGS = {
   copy: "cms:copy",
   seo: "cms:seo",
   redirects: "cms:redirects",
+  reviews: "cms:reviews", // approved vendor reviews (/api/get-reviews)
 } as const;
 
 export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS];

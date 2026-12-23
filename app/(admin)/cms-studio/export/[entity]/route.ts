@@ -1,4 +1,5 @@
-import { getAdmin, viaAdminPath } from "@/lib/admin/auth";
+import { getAdmin, requestOrigin, viaAdminPath } from "@/lib/admin/auth";
+import { allReviews, allSubscribers, clickDays } from "@/lib/admin/engagement";
 import { writeAudit } from "@/lib/admin/audit";
 import { toCsv } from "@/lib/admin/csv";
 import { ENTITIES, isEntityKey } from "@/lib/admin/entities";
@@ -38,6 +39,31 @@ export async function GET(request: Request, { params }: { params: Promise<{ enti
         o.product_url, o.promo_code, o.no_code ? "yes" : "no", o.is_live ? "yes" : "no", o.visible ? "yes" : "no", o.last_checked_at, o.last_check_error, "",
       ])
     );
+    count = rows.length;
+  } else if (entity === "subscribers") {
+    // Email addresses: owners only.
+    if (admin.role !== "owner") return notFound();
+    const origin = await requestOrigin();
+    const rows = await allSubscribers();
+    csv = toCsv(
+      ["email", "status", "topics", "saved_peptides", "source", "subscribed_at", "unsubscribed_at", "updated_at", "unsubscribe_url", "consent_text"],
+      rows.map((r) => [
+        r.email, r.status, r.topics.join("; "), r.favourites.join("; "), r.source, r.subscribed_at, r.unsubscribed_at, r.updated_at,
+        `${origin}/unsubscribe?t=${r.manage_token}`, r.consent_text,
+      ])
+    );
+    count = rows.length;
+  } else if (entity === "reviews") {
+    const rows = await allReviews();
+    csv = toCsv(
+      ["id", "vendor", "rating", "reviewer_name", "review_text", "status", "created_at", "moderated_at"],
+      rows.map((r) => [r.id, r.vendors?.name, r.rating, r.reviewer_name, r.review_text, r.status, r.created_at, r.moderated_at])
+    );
+    count = rows.length;
+  } else if (entity === "clicks") {
+    const days = [7, 30, 90, 365].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
+    const rows = await clickDays(days);
+    csv = toCsv(["day", "compound", "vendor", "clicks"], rows.map((r) => [r.day, r.peptide, r.vendor, r.clicks]));
     count = rows.length;
   } else if (isEntityKey(entity) || entity === "audit") {
     const table = entity === "audit" ? "audit_log" : ENTITIES[entity].table;

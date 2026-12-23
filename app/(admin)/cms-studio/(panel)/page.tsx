@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/auth";
+import { engagementStats } from "@/lib/admin/engagement";
 import { dashboardStats } from "@/lib/admin/queries";
 import { getCmsCatalog } from "@/lib/cms/site-data";
 
@@ -11,7 +12,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const admin = await requireAdmin();
   const sp = await searchParams;
   const days = DAY_CHOICES.includes(Number(sp.days)) ? Number(sp.days) : 7;
-  const [s, cms] = await Promise.all([dashboardStats(days), getCmsCatalog()]);
+  const [s, cms, e] = await Promise.all([dashboardStats(days), getCmsCatalog(), engagementStats()]);
   const b = admin.base;
   const c = s.counts;
   return (
@@ -100,11 +101,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </div>
 
       <section className="a-panel">
-        <h2>Emails, reviews and clicks</h2>
-        <p className="a-muted" style={{ margin: 0 }}>
-          Nothing to show: the site&apos;s watchlist / newsletter sign-up, reviews and click counts call endpoints
-          (/api/subscribe, /api/submit-review, /api/track-click) that don&apos;t exist in this app, so no emails, reviews or clicks are stored anywhere.
-        </p>
+        <h2>Email alerts, reviews and clicks</h2>
+        <div className="a-grid" style={{ marginBottom: 0 }}>
+          {admin.role === "owner" ? (
+            <a className="a-stat" href={`${b}/subscribers`}><b>{e.subscribed}</b><span>subscribed · {e.newWeek} new this week{e.unsubscribed ? ` · ${e.unsubscribed} unsubscribed` : ""}</span></a>
+          ) : (
+            <div className="a-stat"><b>{e.subscribed}</b><span>subscribed · {e.newWeek} new this week</span></div>
+          )}
+          <a className={`a-stat${e.pendingReviews ? " warn" : ""}`} href={`${b}/reviews`}><b>{e.pendingReviews}</b><span>reviews waiting · {e.approvedReviews} approved</span></a>
+          <a className="a-stat" href={`${b}/clicks?days=7`}><b>{e.clicksWeek}</b><span>vendor click-throughs in the last 7 days</span></a>
+        </div>
       </section>
     </>
   );

@@ -271,5 +271,5 @@ export function isEntityKey(v: string): v is EntityKey {
 }
 
 /** Paths that can't be redirected (they're the site's own pages or system routes). */
-export const RESERVED_PATHS = ["/", "/about", "/suppliers", "/privacy", "/origin-coa-guide", "/categories", "/admin-reviews"];
+export const RESERVED_PATHS = ["/", "/about", "/suppliers", "/privacy", "/origin-coa-guide", "/categories", "/unsubscribe"];
 export const RESERVED_PREFIXES = ["/api/", "/auth/", "/_next/", "/cms-studio"];

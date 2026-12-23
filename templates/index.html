@@ -1351,6 +1351,17 @@
   }
 
   .empty-favs{color:var(--ink-soft); font-family:var(--font-mono); font-size:13px; padding:32px 0; text-align:center;}
+  .search-empty{margin:8px 0 24px; padding:28px 24px; border:1px dashed var(--rule-strong); border-radius:14px; background:var(--paper-raised); text-align:center;}
+  .search-empty-title{margin:0 0 6px; font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--ink);}
+  .search-empty-hint{margin:0 auto 16px; max-width:520px; color:var(--ink-soft); font-size:14px;}
+  .search-empty-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .search-empty-btn{font-family:inherit; font-weight:600; font-size:14px; padding:10px 18px; border-radius:999px; border:1px solid var(--sage); background:var(--sage); color:#06140f; cursor:pointer;}
+  .search-empty-btn.ghost{background:transparent; color:var(--ink);}
+  .search-empty-btn:focus-visible{outline:2px solid var(--sage); outline-offset:2px;}
+  /* Scrolling to the catalogue keeps it clear of the sticky header. */
+  .controls, #catalogAnchor, #catalogMetaBar{scroll-margin-top:var(--dp-sticky-offset, 0px);}
+  /* Email alerts paused (no storage): the note replaces the email fields. */
+  .dp-alerts-paused .signup-row, .dp-alerts-paused .signup-consent{display:none;}
 
   /* ---------- Bacola Full-Width Newsletter Banner (#signupBand) ---------- */
   .signup-band{
@@ -2190,18 +2201,157 @@ function normSearch(s){
   return String(s || '').toLowerCase().replace(/[\s\-_.,\/()]+/g, '');
 }
 
-function matchesSearch(item, q){
+// A query can mix a compound, vendor or category with a format ("nasal",
+// "vial", "capsules") and a size ("10mg", "500 mcg"): "bpc 10mg" shows the
+// BPC-157 cards with only their 10mg sizes, "nasal" every nasal listing.
+const SEARCH_FORMATS = {
+  vial: 'Vial', vials: 'Vial', injectable: 'Vial', injectables: 'Vial', lyophilized: 'Vial', lyophilised: 'Vial',
+  nasal: 'Nasal', spray: 'Nasal', sprays: 'Nasal',
+  capsule: 'Capsules', capsules: 'Capsules', caps: 'Capsules',
+  oral: 'Oral', tablet: 'Oral', tablets: 'Oral',
+  water: 'Water',
+};
+const SIZE_RE = /(\d+(?:\.\d+)?)\s*(mg|mcg|µg|ug|iu|ml|g)(?![a-z])/gi;
+
+// Size tokens as { mg } for weights (mcg and g converted) or { v, u } otherwise.
+function sizeTokens(text){
+  const out = [];
+  String(text || '').toLowerCase().replace(SIZE_RE, (_m, num, unit) => {
+    const v = parseFloat(num);
+    if (unit === 'mg') out.push({ mg: v });
+    else if (unit === 'g') out.push({ mg: v * 1000 });
+    else if (unit === 'mcg' || unit === 'ug' || unit === 'µg') out.push({ mg: v / 1000 });
+    else out.push({ v, u: unit });
+    return '';
+  });
+  return out;
+}
+
+// Splits a query into formats, sizes and the remaining text. Cached per query.
+let parsedSearch = { q: null };
+function parseSearch(q){
+  if (parsedSearch.q === q) return parsedSearch;
+  const sizes = sizeTokens(q);
+  let rest = q.replace(SIZE_RE, ' ');
+  const formats = new Set();
+  rest = rest.split(/\s+/).filter(w => {
+    if (SEARCH_FORMATS[w]){ formats.add(SEARCH_FORMATS[w]); return false; }
+    return true;
+  }).join(' ').trim();
+  parsedSearch = { q, sizes, formats, text: rest };
+  return parsedSearch;
+}
+
+function sizeMatches(item, want){
+  // The size label before any "(…)" note: "10mg (5/5mg)" is a 10mg listing.
+  const leadText = String(item.size || '').split('(')[0];
+  let lead = sizeTokens(leadText);
+  // In a "50mg/10mg" combo the first amount is the listing's size, so "10mg" doesn't pull in a 50mg combo.
+  if (leadText.includes('/')) lead = lead.slice(0, 1);
+  if (want.any){
+    if (typeof item.amount_mg === 'number' && Math.abs(item.amount_mg - want.any) < 1e-9) return true;
+    return lead.some(t => Math.abs((t.mg != null ? t.mg : t.v) - want.any) < 1e-9);
+  }
+  if (want.mg != null){
+    if (typeof item.amount_mg === 'number' && Math.abs(item.amount_mg - want.mg) < 1e-9) return true;
+    return lead.some(t => t.mg != null && Math.abs(t.mg - want.mg) < 1e-9);
+  }
+  return lead.some(t => t.u === want.u && t.v === want.v);
+}
+
+// The query (or one word of it) against the compound name and aliases.
+function nameMatches(item, q){
   const name = item.peptide.toLowerCase();
   if (name.includes(q)) return true;
   const nq = normSearch(q);
   if (nq && normSearch(name).includes(nq)) return true;
-  if (aliasTargets(q).some(t => name.includes(t))) return true;
-  // Vendor names: "alpha peptides", "royal", "koi" show that vendor's listings.
-  // Needs 3+ characters so short fragments don't pull in whole vendors.
-  if (nq.length >= 3 && item.prices){
-    return Object.keys(item.prices).some(v => normSearch(v).includes(nq));
+  return aliasTargets(q).some(t => name.includes(t));
+}
+// Whether any compound's name matches (cached per word).
+const nameHits = new Map();
+function anyNameMatches(q){
+  if (!nameHits.has(q)) nameHits.set(q, DATA.included.some(i => nameMatches(i, q)));
+  return nameHits.get(q);
+}
+
+// …and against vendors and the category.
+function textMatches(item, q){
+  if (nameMatches(item, q)) return true;
+  // Vendor names ("alpha peptides", "royal", "koi") and categories ("metabolic")
+  // need 3+ characters so short fragments don't pull in whole vendors.
+  const nq = normSearch(q);
+  if (nq.length >= 3){
+    if (item.prices && Object.keys(item.prices).some(v => normSearch(v).includes(nq))) return true;
+    // A category counts only for words that aren't in any compound name, so "bpc"
+    // stays BPC-157 instead of the whole "Thymosin, BPC-157 & Peptide Fragments" category.
+    if (item.category && !anyNameMatches(q) && normSearch(item.category).includes(nq)) return true;
   }
   return false;
+}
+
+const isNumberWord = w => /^\d+(?:\.\d+)?$/.test(w);
+// One word of a longer query. A bare number that isn't part of a name is a size: "tirz 30" = 30mg.
+function wordMatches(item, w){
+  if (textMatches(item, w)) return true;
+  return isNumberWord(w) && sizeMatches(item, { any: parseFloat(w) });
+}
+// Several words: each has to match something ("bpc alpha" = BPC sold by Alpha).
+function wordsMatch(item, text){
+  const words = text.split(/\s+/).filter(Boolean);
+  return words.length > 1 && words.some(w => !isNumberWord(w)) && words.every(w => wordMatches(item, w));
+}
+
+function matchesSearch(item, q){
+  if (textMatches(item, q)) return true;
+  const p = parseSearch(q);
+  if (!p.sizes.length && !p.formats.size) return wordsMatch(item, p.text);
+  if (p.formats.size && !p.formats.has(item.format)) return false;
+  if (p.sizes.length && !p.sizes.some(sz => sizeMatches(item, sz))) return false;
+  if (!p.text) return true;
+  return textMatches(item, p.text) || wordsMatch(item, p.text);
+}
+
+// Shown when nothing matches: says what was searched and offers a way back.
+function emptySearchHtml(q){
+  const narrowed = activeFilter !== 'All' || activeVendor !== 'All' || activeCategory !== 'All';
+  return `<div class="search-empty" role="status">
+    <p class="search-empty-title">No matches${q ? ` for &ldquo;${escapeHtml(q)}&rdquo;` : ''}${narrowed ? ' with these filters' : ''}</p>
+    <p class="search-empty-hint">Try a compound (BPC-157), a vendor (Royal Peptides), a format (nasal, vial) or a size (10mg).</p>
+    <div class="search-empty-actions">
+      ${q ? '<button type="button" class="search-empty-btn" onclick="clearSearch()">Clear search</button>' : ''}
+      ${narrowed ? '<button type="button" class="search-empty-btn ghost" onclick="clearAllFilters()">Clear all filters</button>' : ''}
+    </div>
+  </div>`;
+}
+
+function clearSearch(){
+  searchEl.value = '';
+  currentPage = 1;
+  render();
+  try { searchEl.focus({ preventScroll: true }); } catch (_) {}
+}
+
+// Height of the sticky header, so scrolling to the catalogue doesn't tuck it underneath.
+function stickyOffset(){
+  const h = document.querySelector('header.mast');
+  if (!h) return 0;
+  const pos = getComputedStyle(h).position;
+  return pos === 'sticky' || pos === 'fixed' ? h.getBoundingClientRect().height : 0;
+}
+function updateStickyOffset(){
+  document.documentElement.style.setProperty('--dp-sticky-offset', Math.round(stickyOffset() + 12) + 'px');
+}
+updateStickyOffset();
+window.addEventListener('resize', updateStickyOffset);
+
+// When a search shortens the list, its top can end up above the screen (or
+// under the sticky header), leaving the visitor looking at empty space.
+function keepResultsInView(){
+  const anchor = document.getElementById('catalogMetaBar') || document.querySelector('.controls');
+  if (!anchor || document.body.classList.contains('compound-mode')) return;
+  const off = stickyOffset();
+  const top = anchor.getBoundingClientRect().top;
+  if (top < off) window.scrollTo({ top: Math.max(0, window.scrollY + top - off - 12), behavior: 'smooth' });
 }
 
 const PAGE_SIZE = 12;
@@ -2284,7 +2434,7 @@ function render(){
   // ("nad" shows NAD+ before Gonadorelin). The sort is stable, so the
   // chosen order is kept within each group.
   if (q){
-    const nq = normSearch(q);
+    const nq = normSearch(parseSearch(q).text || q);
     const rank = g => { const n = normSearch(g.peptide); return n.startsWith(nq) ? 0 : n.includes(nq) ? 1 : 2; };
     groups.sort((a,b) => rank(a) - rank(b));
   } else if (activeFilter === 'All' && !usingPriceSort){
@@ -2320,7 +2470,7 @@ function render(){
       ? (isMember()
           ? '<div class="empty-favs">Nothing saved yet \u2014 tap the \u2606 on any peptide to keep an eye on it.</div>'
           : '<div class="empty-favs">Saving is for members \u2014 tap the \u2606 on any peptide and we\'ll set you up in one step.</div>')
-      : '<p style="padding:40px 0; color:var(--ink-soft); font-family:\'IBM Plex Mono\',monospace; font-size:13px;">No listings match that search.</p>';
+      : emptySearchHtml(searchEl.value.trim());
     indexEl.innerHTML = emptyMsg;
   }
   renderPagination(totalGroups, totalPages);
@@ -2657,7 +2807,7 @@ function cardHtmlGrouped(group, idx = 0){
         <div class="card-top">
           <span class="meta-tag">${group.format}</span>
           ${categoryTag}
-          <button type="button" class="fav-btn ${isFavourite(group.peptide) ? 'saved' : ''}" title="Save this peptide" aria-label="Save ${group.peptide}" onclick="toggleFavourite('${group.peptide.replace(/'/g, "\\'")}', this)">${isFavourite(group.peptide) ? '★' : '☆'}</button>
+          <button type="button" class="fav-btn ${isFavourite(group.peptide) ? 'saved' : ''}" title="Save this peptide" aria-label="Save ${group.peptide}" data-fav="${escapeHtml(group.peptide)}" onclick="toggleFavourite(this.dataset.fav, this)">${isFavourite(group.peptide) ? '★' : '☆'}</button>
         </div>
         <div class="name-row">
           <div class="icon-badge" title="${group.format}">${formatIcon(group.format)}</div>
@@ -2690,7 +2840,7 @@ document.querySelectorAll('.chip').forEach(chip => {
     render();
   });
 });
-searchEl.addEventListener('input', () => { currentPage = 1; render(); });
+searchEl.addEventListener('input', () => { currentPage = 1; render(); keepResultsInView(); });
 
 const allVendors = [...new Set(DATA.included.flatMap(i => Object.keys(i.prices)))].sort();
 const vendorSelect = document.getElementById('vendorFilter');
@@ -2781,6 +2931,10 @@ function clearAllFilters(){
         vendorOnly = !touched;
         touched = true;
       }
+    }
+    if (params.get('saved') === '1'){
+      const chip = document.getElementById('savedChip');
+      if (chip){ chip.click(); touched = true; vendorOnly = true; }
     }
     if (touched && vendorOnly){
       render();
@@ -2896,6 +3050,7 @@ function renderCompound(){
       <a class="cv-back" href="/">&larr; All compounds</a>
       <h2 class="cv-title">We don't list that compound.</h2>
       <p class="cv-lede">It may have been renamed or removed. <a href="/">Search all compounds &rarr;</a></p>`;
+    window.__DP_RENDERED = true; // the page drew; the safety net below must stay quiet
     return;
   }
   const name = rows[0].peptide;
@@ -2950,13 +3105,14 @@ function renderCompound(){
     <p class="cv-kicker">Compound detail${category ? ' &middot; ' + escapeHtml(category) : ''}</p>
     <div class="cv-head">
       <h2 class="cv-title">${escapeHtml(name)}</h2>
-      <button type="button" class="fav-btn cv-fav ${isFavourite(name) ? 'saved' : ''}" title="Save this peptide" aria-label="Save ${escapeHtml(name)}" onclick="toggleFavourite('${name.replace(/'/g, "\\'")}', this)">${isFavourite(name) ? '★' : '☆'}</button>
+      <button type="button" class="fav-btn cv-fav ${isFavourite(name) ? 'saved' : ''}" title="Save this peptide" aria-label="Save ${escapeHtml(name)}" data-fav="${escapeHtml(name)}" onclick="toggleFavourite(this.dataset.fav, this)">${isFavourite(name) ? '★' : '☆'}</button>
     </div>
     ${phdDescHtml(name)}
     ${warningHtml(name, 'cv')}
     <p class="cv-meta">${vendors.size} vendor${vendors.size === 1 ? '' : 's'} &middot; ${rows.length} size${rows.length === 1 ? '' : 's'}${liveCount ? ` &middot; <span class="cv-live">● ${liveCount} live-checked prices</span>` : ''}</p>
     <aside class="cv-ruo"><strong>Research use only</strong> Not for human or animal consumption. Listed for laboratory reference, not as a recommendation, dosing protocol, or endorsement of safety, legality or efficacy.</aside>
     ${sizeBlocks}`;
+  window.__DP_RENDERED = true; // compound pages draw here instead of render(); tell the safety net
 }
 
 if (COMPOUND_SLUG){
@@ -3265,7 +3421,12 @@ function renderDeals(){
 // A "member" is simply someone who has given an email. Held on the device,
 // so it survives across visits without a login. Saving peptides requires it.
 const MEMBER_KEY = 'dp_member';
+const MEMBER_TOKEN_KEY = 'dp_member_token'; // private code from /api/subscribe; keeps the saved list in step
 let pendingFavourite = null;
+// Without storage (no Supabase keys) sign-ups are paused: stars save on this
+// device only and the forms say so, instead of taking emails that go nowhere.
+const ALERTS_ON = !(window.DP_FEATURES && window.DP_FEATURES.engagement === false);
+const ALERTS_PAUSED_MSG = 'Email alerts are paused right now. Your stars still save peptides on this device.';
 
 function isMember(){
   try { return Boolean(localStorage.getItem(MEMBER_KEY)); } catch { return false; }
@@ -3294,7 +3455,25 @@ function getFavourites(){
 function setFavourites(list){
   try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch {}
   updateFavCount();
-updateMemberUI();
+  updateMemberUI();
+  syncWatchlist();
+}
+
+// Subscribers' stars are sent to /api/watchlist so price alerts follow them.
+let watchlistTimer = null;
+function syncWatchlist(){
+  let token = null;
+  try { token = localStorage.getItem(MEMBER_TOKEN_KEY); } catch {}
+  if (!token || !ALERTS_ON) return;
+  clearTimeout(watchlistTimer);
+  watchlistTimer = setTimeout(() => {
+    fetch('/api/watchlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, favourites: getFavourites() }),
+      keepalive: true,
+    }).then(r => { if (r.status === 404){ try { localStorage.removeItem(MEMBER_TOKEN_KEY); } catch {} } }).catch(() => {});
+  }, 800);
 }
 function isFavourite(name){ return getFavourites().includes(name); }
 
@@ -3303,7 +3482,7 @@ function toggleFavourite(name, btn){
   // through and use it as the moment to ask — someone who has just tried to
   // save something has already shown intent, which is a far better time to
   // request an email than an unprompted banner.
-  if (!isMember()){
+  if (!isMember() && ALERTS_ON){
     pendingFavourite = name;
     openModal('save');
     return;
@@ -3321,7 +3500,7 @@ function applyFavourite(name){
   // A compound can appear on more than one card (different formats or
   // sizes), so every star for that name updates together.
   document.querySelectorAll('.fav-btn').forEach(b => {
-    if (b.getAttribute('aria-label') === 'Save ' + name){
+    if (b.dataset.fav === name){
       b.classList.toggle('saved', saved);
       b.textContent = saved ? '\u2605' : '\u2606';
     }
@@ -3386,8 +3565,9 @@ async function submitSignup(where = 'band'){
       input.value = '';
       // Subscribed, so the first-visit prompt has done its job for good.
       try { localStorage.setItem(MODAL_KEY, 'subscribed'); } catch {}
+      // A new sign-up gets a private code: later stars update the saved list with it.
+      if (data.token){ try { localStorage.setItem(MEMBER_TOKEN_KEY, data.token); } catch {} }
       setMember(email);
-      // /api/subscribe also set the signed member cookie: unlock sales now.
       if (window.DPMembers) window.DPMembers.refresh();
 
       // If they got here by trying to star something, finish that action —
@@ -3490,7 +3670,15 @@ document.getElementById('signupModal')?.addEventListener('click', e => {
   if (e.target.id === 'signupModal') dismissModal();
 });
 
-if (location.hash === '#join') setTimeout(() => openModal('intro'), 300); // "Join free" from /suppliers
+if (!ALERTS_ON){
+  // Paused: no email fields, a plain note instead; the first-visit prompt stays away.
+  document.body.classList.add('dp-alerts-paused');
+  ['signupMsg', 'modalMsg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el){ el.textContent = ALERTS_PAUSED_MSG; el.className = 'signup-msg'; }
+  });
+  if (location.hash === '#join') setTimeout(() => openModal('intro'), 300);
+} else if (location.hash === '#join') setTimeout(() => openModal('intro'), 300); // "Join free" from /suppliers
 else if (!modalAlreadyHandled() && !isMember()) setTimeout(() => openModal('intro'), MODAL_DELAY_MS);
 
 updateFavCount();
@@ -3554,6 +3742,8 @@ updateHeroStats();
 
   // Header saved button + sidebar saved button
   const jumpSaved = () => {
+    // Compound pages hide the catalogue, so show the saved list on the home page.
+    if (document.body.classList.contains('compound-mode')){ location.href = '/?saved=1'; return; }
     const chip = document.getElementById('savedChip');
     if (chip) chip.click();
     document.querySelector('.controls')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3594,6 +3784,8 @@ updateHeroStats();
   if (!indexEl || window.__DP_RENDERED || indexEl.querySelector('.card')) return;
   window.__DP_FALLBACK = true;
   console.error('[site-guard] Main listing render did not complete; showing plain fallback list. Check earlier console errors.');
+  // Compound pages hide the catalogue; show the fallback list instead of nothing.
+  document.body.classList.remove('compound-mode');
 
   var data = null, cfg = null;
   try { data = DATA; } catch (e) {}

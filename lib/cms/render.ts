@@ -2,6 +2,7 @@ import "server-only";
 import { extractLegacyPage, getJsonAudit, type ExtractedPage } from "@/lib/legacy-page";
 import type { PageData, SiteCopyRow } from "./build";
 import { getCmsCatalog, getCopyBlocks } from "./site-data";
+import { engagementEnabled } from "@/lib/engagement/server";
 
 type DataConst = "DATA" | "VENDOR_CONFIG" | "CATEGORIES" | "PHD_DESCRIPTIONS";
 
@@ -47,7 +48,12 @@ export async function getLegacyPage(templateName: string): Promise<ExtractedPage
   const base = extractLegacyPage(templateName);
   const [cms, copy] = await Promise.all([getCmsCatalog(), getCopyBlocks()]);
   const bodyHtml = Object.keys(copy).length ? applyCopy(base.bodyHtml, copy) : base.bodyHtml;
-  if (!cms) return { ...base, bodyHtml, source: "json" };
+  // Tells the page whether sign-ups, reviews and click counts can be stored.
+  const features = `window.DP_FEATURES = ${JSON.stringify({ engagement: engagementEnabled() })};\n`;
+  if (!cms) {
+    const [first, ...rest] = base.inlineScripts;
+    return { ...base, bodyHtml, inlineScripts: [features + (first ?? ""), ...rest], source: "json" };
+  }
 
   const audit = { _meta: getJsonAudit()._meta, vendors: cms.AUDIT_VENDORS };
   const flags = {
@@ -61,7 +67,7 @@ export async function getLegacyPage(templateName: string): Promise<ExtractedPage
     ...base,
     bodyHtml,
     inlineScripts: [
-      `window.DP_CMS = ${JSON.stringify(flags)};\nwindow.DP_AUDIT = ${JSON.stringify(audit)};`,
+      `${features}window.DP_CMS = ${JSON.stringify(flags)};\nwindow.DP_AUDIT = ${JSON.stringify(audit)};`,
       shared,
       ...pageScripts.map((s) => applyData(s, cms)),
     ],

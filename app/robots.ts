@@ -9,7 +9,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       rules: {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin-reviews", "/api/"],
+        disallow: ["/unsubscribe", "/api/"],
       },
       sitemap: sitemapMatch ? sitemapMatch[1] : `${DEFAULT_SITE_URL}/sitemap.xml`,
     };
@@ -18,7 +18,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin-reviews", "/api/"],
+      disallow: ["/unsubscribe", "/api/"],
     },
     sitemap: `${DEFAULT_SITE_URL}/sitemap.xml`,
   };

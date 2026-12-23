@@ -26,7 +26,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   if (entity) q = q.eq("entity", entity);
   const { data, count } = await q.range((page - 1) * PAGE, page * PAGE - 1);
   const pages = Math.max(1, Math.ceil((count || 0) / PAGE));
-  const entities = ["offers", "compounds", "vendors", "categories", "sales_banners", "site_copy", "seo_pages", "redirects", "media", "admins", "account", "cms"];
+  const entities = ["offers", "compounds", "vendors", "categories", "sales_banners", "site_copy", "seo_pages", "redirects", "media", "reviews", "subscribers", "admins", "account", "cms"];
   const link = (p: number) => `${admin.base}/audit?${new URLSearchParams({ ...(entity ? { entity } : {}), page: String(p) })}`;
   return (
     <>
