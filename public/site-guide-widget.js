@@ -16,12 +16,12 @@
     },
     testing: {
       welcome:
-        "You’re on the testing page. I can explain what a COA can (and can’t) prove, how we look at vendor testing, or pull research notes for a named peptide. No dosing, no medical advice.",
+        "You’re on the testing page. I can explain what a COA can (and can’t) prove and how we look at vendor testing, or look up a peptide’s listings. No dosing, no medical advice.",
       pills: ["What can a COA prove?", "How vendors test", "Ask about a peptide", "Back to price list"],
     },
     suppliers: {
       welcome:
-        "You’re on the suppliers page. I can list who’s on the site, summarize shipping/payment from our supplier notes, or explain how we look at vendor testing and send you to the price list. Catalog facts only — no vendor hype.",
+        "You’re on the suppliers page. I can list who’s on the site, summarize a vendor’s shipping/payment from our supplier notes, or explain how we look at vendor testing. Catalog facts only — no vendor hype.",
       pills: ["List suppliers", "Ask about a vendor", "What can a COA prove?", "Back to peptides"],
     },
   };
@@ -55,15 +55,21 @@
   background:transparent;border:0;color:#8A9490;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px
 }
 #sg-close:hover{color:#F2F3F1}
-#sg-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+#sg-msgs{position:relative;flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 .sg-msg{max-width:92%;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .sg-msg.bot{align-self:flex-start;background:#09100E;border:1px solid #24302B;color:#F2F3F1}
 .sg-msg.user{align-self:flex-end;background:#0F211B;border:1px solid #4FBF98;color:#F2F3F1}
 .sg-msg a{color:#79D9B8}
-#sg-pills{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.sg-links{display:flex;flex-direction:column;gap:6px;margin-top:8px;white-space:normal}
+.sg-link{display:block;padding:8px 10px;border:1px solid #24302B;border-radius:8px;background:#101B17;color:#79D9B8;text-decoration:none}
+.sg-link:hover,.sg-link:focus-visible{border-color:#4FBF98;background:#0F211B;outline:none}
+.sg-link-label{display:block;font-weight:600;font-size:13px;line-height:1.3}
+.sg-link-note{display:block;margin-top:2px;color:#8A9490;font-size:11.5px;line-height:1.35;font-family:'IBM Plex Mono',monospace}
+#sg-pills{display:flex;flex-wrap:nowrap;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:thin}
 .sg-pill{
   border:1px solid #4FBF98;background:transparent;color:#79D9B8;border-radius:999px;
-  padding:6px 10px;font-size:12px;cursor:pointer;font-family:'IBM Plex Mono',monospace
+  padding:6px 10px;font-size:12px;cursor:pointer;font-family:'IBM Plex Mono',monospace;
+  flex:0 0 auto;white-space:nowrap
 }
 .sg-pill:hover{background:#0F211B}
 #sg-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #24302B;background:#09100E}
@@ -118,7 +124,7 @@
 
   const panel = el("div", { id: "sg-panel", role: "dialog", "aria-label": "Site Guide" });
   const head = el("div", { id: "sg-head" });
-  head.appendChild(el("div", null, `<strong>Site Guide</strong><br><span>catalog · research notes</span>`));
+  head.appendChild(el("div", null, `<strong>Site Guide</strong><br><span>catalog search</span>`));
   const closeBtn = el("button", { id: "sg-close", type: "button", "aria-label": "Close" }, "×");
   head.appendChild(closeBtn);
 
@@ -148,11 +154,23 @@
 
   const g = GREETINGS[PAGE] || GREETINGS.home;
 
-  function addMsg(role, text) {
+  // links: [{ label, href, note }] from /api/site-guide. Only links on this site are shown.
+  function addMsg(role, text, links) {
     const m = el("div", { className: "sg-msg " + role });
     m.innerHTML = linkify(text);
+    const safe = (links || []).filter((l) => l && typeof l.href === "string" && /^\/(?!\/)/.test(l.href) && l.label);
+    if (safe.length) {
+      const list = el("div", { className: "sg-links" });
+      safe.forEach((l) => {
+        const a = el("a", { className: "sg-link", href: l.href });
+        a.appendChild(el("span", { className: "sg-link-label", text: String(l.label) }));
+        if (l.note) a.appendChild(el("span", { className: "sg-link-note", text: String(l.note) }));
+        list.appendChild(a);
+      });
+      m.appendChild(list);
+    }
     msgs.appendChild(m);
-    msgs.scrollTop = msgs.scrollHeight;
+    msgs.scrollTop = m.offsetTop - 8;
   }
 
   function setPills(list) {
@@ -191,7 +209,7 @@
         body: JSON.stringify({ message: q, page: PAGE }),
       });
       const data = await res.json().catch(() => ({}));
-      addMsg("bot", data.reply || "Something went wrong — try again, or browse the catalog.");
+      addMsg("bot", data.reply || "Something went wrong — try again, or browse the catalog.", data.links);
     } catch (e) {
       addMsg("bot", "Couldn’t reach Site Guide. Check your connection, or use the price / testing / suppliers pages directly.");
     } finally {

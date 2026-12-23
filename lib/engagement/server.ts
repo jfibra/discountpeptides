@@ -52,6 +52,26 @@ export async function readJson(request: Request, maxBytes = 20_000): Promise<Rec
   }
 }
 
+/**
+ * A per-key cap kept in memory (per server instance), for cheap endpoints
+ * where a database round trip per request isn't worth it. The key (an IP) is
+ * never stored anywhere else.
+ */
+export function memoryLimiter(max: number, windowMs: number): (key: string) => boolean {
+  const recent = new Map<string, { n: number; until: number }>();
+  return (key) => {
+    const now = Date.now();
+    if (recent.size > 5000) for (const [k, v] of recent) if (v.until < now) recent.delete(k);
+    const r = recent.get(key);
+    if (!r || r.until < now) {
+      recent.set(key, { n: 1, until: now + windowMs });
+      return true;
+    }
+    r.n++;
+    return r.n <= max;
+  };
+}
+
 /** Common bot checks the forms send: a hidden "website" field and the time since the form appeared. */
 export function botCheck(body: Record<string, unknown>): "bot" | "too-fast" | null {
   if (typeof body.website === "string" && body.website.trim()) return "bot";

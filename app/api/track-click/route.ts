@@ -1,21 +1,10 @@
 import { serviceClient } from "@/lib/supabase/service";
-import { clientIp, engagementEnabled, knownNames, readJson } from "@/lib/engagement/server";
+import { clientIp, engagementEnabled, knownNames, memoryLimiter, readJson } from "@/lib/engagement/server";
 
 const SUPPLIERS_LABEL = "Suppliers page"; // what /suppliers sends instead of a peptide
 
 // Repeat clicks from one address are capped in memory (the address is never stored).
-const recent = new Map<string, { n: number; until: number }>();
-function allowClick(ip: string): boolean {
-  const now = Date.now();
-  if (recent.size > 5000) for (const [k, v] of recent) if (v.until < now) recent.delete(k);
-  const r = recent.get(ip);
-  if (!r || r.until < now) {
-    recent.set(ip, { n: 1, until: now + 10 * 60_000 });
-    return true;
-  }
-  r.n++;
-  return r.n <= 40;
-}
+const allowClick = memoryLimiter(40, 10 * 60_000);
 
 /** Adds one to the vendor + peptide counter for today. Who clicked isn't recorded. */
 export async function POST(request: Request) {
