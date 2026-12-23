@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_REDIRECTS } from "@/lib/cms/defaults";
 import { ADMIN_GATE_HEADER, adminGateValue } from "@/lib/admin/gate";
-import { ADMIN_INTERNAL, adminSegment, supabaseAnonKey, supabasePublicConfigured, supabaseUrl } from "@/lib/supabase/env";
+import { ADMIN_INTERNAL, adminSegment, anonRestHeaders, supabaseAnonKey, supabasePublicConfigured, supabaseUrl } from "@/lib/supabase/env";
 
 // ---------------------------------------------------------------------------
 // CMS redirects: kept in memory for a minute. When the copy is older, one
@@ -24,7 +24,7 @@ function refreshRedirects(): Promise<void> {
     try {
       const qs = "select=source_path,destination,status_code&enabled=eq.true&limit=5000";
       const res = await fetch(`${supabaseUrl()}/rest/v1/redirects?${qs}`, {
-        headers: { apikey: supabaseAnonKey(), Authorization: `Bearer ${supabaseAnonKey()}` },
+        headers: anonRestHeaders(),
         cache: "no-store",
         signal: AbortSignal.timeout(3000),
       });

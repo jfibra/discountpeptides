@@ -1,5 +1,5 @@
 import "server-only";
-import { supabaseAnonKey, supabasePublicConfigured, supabaseUrl } from "@/lib/supabase/env";
+import { anonRestHeaders, supabasePublicConfigured, supabaseUrl } from "@/lib/supabase/env";
 import { CMS_REVALIDATE_SECONDS, type CmsTag } from "./tags";
 
 const PAGE = 1000; // PostgREST's default max rows per request on Supabase
@@ -30,7 +30,7 @@ export async function fetchPublicRows<T>(table: string, select: string, order: s
     const qs = new URLSearchParams({ select, order, limit: String(PAGE), offset: String(offset) });
     const rows = await withRetry(async () => {
       const res = await fetch(`${supabaseUrl()}/rest/v1/${table}?${qs}`, {
-        headers: { apikey: supabaseAnonKey(), Authorization: `Bearer ${supabaseAnonKey()}`, Accept: "application/json" },
+        headers: { ...anonRestHeaders(), Accept: "application/json" },
         next: { tags: [tag], revalidate: CMS_REVALIDATE_SECONDS },
         signal: AbortSignal.timeout(BUILDING ? 30000 : 8000),
       });
