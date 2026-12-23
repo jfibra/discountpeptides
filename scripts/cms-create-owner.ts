@@ -13,7 +13,7 @@
  * new password. If the email already has an account, it is made an owner and
  * gets a password-reset link.
  *
- * Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (.env.local)
+ * Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY (.env.local)
  * and ADMIN_PATH set on the site the link points to.
  */
 import fs from "node:fs";
@@ -35,14 +35,14 @@ const email = (args.find((a) => !a.startsWith("--")) || "").trim().toLowerCase()
 const linkOnly = args.includes("--link");
 const site = (args.find((a) => a.startsWith("--site="))?.slice(7) || "https://discountpeptides.vercel.app").replace(/\/+$/, "");
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 
 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
   console.error("Usage: npm run cms:create-owner -- <email> [--link] [--site=https://…]");
   process.exit(1);
 }
 if (!url || !key) {
-  console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local first.");
+  console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY) in .env.local first.");
   process.exit(1);
 }
 

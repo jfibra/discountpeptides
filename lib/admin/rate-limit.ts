@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
-import { serviceClient } from "@/lib/supabase/service";
+import { serviceClient, serviceKey } from "@/lib/supabase/service";
 
 export type AttemptKind = "login" | "reset" | "mfa";
 
@@ -14,7 +14,7 @@ const LIMITS: Record<AttemptKind, { perKey: number; perIp: number }> = {
 
 /** Keys are stored hashed (never raw emails or IPs). */
 function hashKey(kind: AttemptKind, scope: "id" | "ip", value: string): string {
-  const pepper = process.env.SUPABASE_SERVICE_ROLE_KEY || "dp";
+  const pepper = serviceKey() || "dp";
   return createHash("sha256").update(`${pepper}:${kind}:${scope}:${value.trim().toLowerCase()}`).digest("hex");
 }
 

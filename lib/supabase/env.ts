@@ -1,8 +1,11 @@
 /**
  * Supabase and admin settings, read from the environment.
- *   NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY  public (RLS applies)
- *   SUPABASE_SERVICE_ROLE_KEY                                server only, never sent to the browser
+ *   NEXT_PUBLIC_SUPABASE_URL                                 public
+ *   NEXT_PUBLIC_SUPABASE_ANON_KEY or
+ *   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY                     public (RLS applies)
+ *   SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY         server only, never sent to the browser
  *   ADMIN_PATH                                               secret admin address, e.g. /studio-x7k2q9
+ *                                                            (a full URL to it works too)
  */
 
 /** Internal route the proxy rewrites ADMIN_PATH onto. Direct requests to it get a 404. */
@@ -13,7 +16,8 @@ export function supabaseUrl(): string {
 }
 
 export function supabaseAnonKey(): string {
-  return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  // Either name: Supabase now calls it the publishable key.
+  return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
 }
 
 /**
@@ -36,7 +40,16 @@ export function supabasePublicConfigured(): boolean {
  * a short guessable value such as "/admin" turns the admin off instead.
  */
 export function adminSegment(): string | null {
-  const raw = String(process.env.ADMIN_PATH || "").trim().replace(/^\/+|\/+$/g, "");
+  let raw = String(process.env.ADMIN_PATH || "").trim();
+  // A full address ("https://site/studio-x7k2q9") works too: only its path is used.
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      raw = new URL(raw).pathname;
+    } catch {
+      return null;
+    }
+  }
+  raw = raw.replace(/^\/+|\/+$/g, "");
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(raw)) return null;
   if (raw === ADMIN_INTERNAL.slice(1)) return null;
   return raw;

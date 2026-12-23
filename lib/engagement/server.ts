@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { fetchPublicRows } from "@/lib/cms/public";
 import { CMS_TAGS } from "@/lib/cms/tags";
 import { supabasePublicConfigured } from "@/lib/supabase/env";
-import { serviceClient, serviceConfigured } from "@/lib/supabase/service";
+import { serviceClient, serviceConfigured, serviceKey } from "@/lib/supabase/service";
 
 /**
  * Email alerts, reviews and click counts are stored in Supabase. Without the
@@ -66,7 +66,7 @@ export function botCheck(body: Record<string, unknown>): "bot" | "too-fast" | nu
 type RateKind = "subscribe" | "watchlist" | "review" | "unsubscribe";
 
 function hashKey(kind: RateKind, scope: string, value: string): string {
-  const pepper = process.env.SUPABASE_SERVICE_ROLE_KEY || "dp";
+  const pepper = serviceKey() || "dp";
   return createHash("sha256").update(`${pepper}:public:${kind}:${scope}:${value.trim().toLowerCase()}`).digest("hex");
 }
 

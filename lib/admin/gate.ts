@@ -10,7 +10,7 @@ export const ADMIN_GATE_HEADER = "x-dp-admin-gate";
  */
 export function adminGateValue(): string {
   return createHash("sha256")
-    .update(`dp-admin-gate:${adminSegment() || ""}:${process.env.SUPABASE_SERVICE_ROLE_KEY || ""}`)
+    .update(`dp-admin-gate:${adminSegment() || ""}:${process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ""}`)
     .digest("hex")
     .slice(0, 40);
 }
