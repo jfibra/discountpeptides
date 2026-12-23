@@ -6,19 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cms:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cms-import.ts",
+    "cms:create-owner": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cms-create-owner.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sanitize-html": "^2.19.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
     "typescript": "^5"
   }
 }

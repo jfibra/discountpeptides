@@ -104,7 +104,7 @@
 <div class="wrap">
   <header class="bc-sub-header bc-sticky-nav">
     <div class="bc-sub-announce">
-      <span><strong>Independent Vendor Comparison</strong> &middot; Research-use-only peptide prices checked daily</span>
+      <span><!--cms:strip.about--><strong>Independent Vendor Comparison</strong> &middot; Research-use-only peptide prices checked daily<!--/cms:strip.about--></span>
     </div>
     <div class="bc-sub-bar">
       <a href="/" class="bc-sub-brand">
@@ -129,9 +129,9 @@
   <div class="about-body">
   <section class="bc-page-hero hero-about reveal" aria-labelledby="aboutHeroTitle">
     <div class="bc-page-hero-kicker">About Discount Peptides</div>
-    <h1 id="aboutHeroTitle">Research peptide prices, compared in one place.</h1>
+<!--cms:about.hero-->    <h1 id="aboutHeroTitle">Research peptide prices, compared in one place.</h1>
     <p>How we check prices at the source every day, how supplier testing is described, and how affiliate commissions stay separate from rankings.</p>
-  </section>
+<!--/cms:about.hero-->  </section>
 
   <!--
     1) Stats strip.
@@ -150,7 +150,7 @@
 
   <!-- 2) How it works -->
   <section class="steps" aria-label="How it works">
-    <div class="step reveal" style="--reveal-delay:0ms;">
+<!--cms:about.steps-->    <div class="step reveal" style="--reveal-delay:0ms;">
       <div class="step-num">01</div>
       <h3>Live prices</h3>
       <p>Prices are constantly updated, giving you Live truthful prices and not false ones.</p>
@@ -165,13 +165,13 @@
       <h3>Partner codes</h3>
       <p>Partner deals and codes &mdash; vendor-specific, shown on the supplier they belong to.</p>
     </div>
-  </section>
+<!--/cms:about.steps-->  </section>
 
   <!-- 3) Values -->
   <h2 class="reveal">Our Values</h2>
   <p class="sect-sub reveal">What we self-support to and what we can back up</p>
   <div class="method" id="method">
-  <section class="values reveal reveal-left">
+<!--cms:about.values-->  <section class="values reveal reveal-left">
     <div class="value">
       <h3>How we look at testing</h3>
       <p>Before we list a supplier, we read what they publish about their testing: the methods, the lab if they name one, and any public COAs. We don’t run our own lab tests, and a COA doesn’t guarantee anything. <a href="https://peptidehealthdigest.vercel.app/" target="_blank" rel="noopener">Research</a></p>
@@ -200,15 +200,15 @@
       <li>No paid placements</li>
     </ul>
   </aside>
-  </div>
+<!--/cms:about.values-->  </div>
 
   <!-- 4) Contact -->
-  <h2 class="reveal">Questions, corrections, suggestions?</h2>
+<!--cms:about.contact-intro-->  <h2 class="reveal">Questions, corrections, suggestions?</h2>
   <p class="sect-sub reveal">Missing supplier? Price looks off? Send it our way. Suppliers &mdash; listing enquiries and corrections go to the same address.</p>
-  <div class="contact-card reveal">
+<!--/cms:about.contact-intro-->  <div class="contact-card reveal">
     <div>
       <div class="label">Email</div>
-      <a class="contact-email" id="contactEmail" href="mailto:discountspeptides@gmail.com">discountspeptides@gmail.com</a>
+      <a class="contact-email" id="contactEmail" href="mailto:discountspeptides@gmail.com" data-cms-email><!--cms:contact.email-->discountspeptides@gmail.com<!--/cms:contact.email--></a>
     </div>
     <button type="button" class="copy-btn" id="copyEmail" aria-live="polite">Copy</button>
   </div>
@@ -222,7 +222,9 @@
 // Copy-to-clipboard with "Copied" feedback.
 (function(){
   var btn = document.getElementById('copyEmail');
-  var email = 'discountspeptides@gmail.com';
+  // Copies whatever address the page shows (it can be edited in the admin).
+  var link = document.getElementById('contactEmail');
+  var email = (link && link.textContent.trim()) || 'discountspeptides@gmail.com';
   function done(ok){
     btn.textContent = ok ? 'Copied' : 'Copy failed';
     btn.classList.toggle('copied', ok);

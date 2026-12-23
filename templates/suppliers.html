@@ -325,7 +325,7 @@
 
   <header class="bc-sub-header bc-sticky-nav">
     <div class="bc-sub-announce">
-      <span><strong>Independent Supplier Directory</strong> &middot; Shipping, payment methods, and verified partner codes</span>
+      <span><!--cms:strip.suppliers--><strong>Independent Supplier Directory</strong> &middot; Shipping, payment methods, and verified partner codes<!--/cms:strip.suppliers--></span>
     </div>
     <div class="bc-sub-bar">
       <a href="/" class="bc-sub-brand">
@@ -349,10 +349,10 @@
 
   <section class="bc-page-hero hero-suppliers reveal" aria-labelledby="suppliersHeroTitle">
     <div class="bc-page-hero-kicker">Supplier Directory &middot; Checked Details</div>
-    <h1 id="suppliersHeroTitle">Find a research peptide supplier</h1>
+<!--cms:suppliers.hero-->    <h1 id="suppliersHeroTitle">Find a research peptide supplier</h1>
     <p>Every shop we compare prices from, with shipping regions, payment methods, verified discount codes, and community reviews in one place.</p>
     <p class="hero-origin-note">Each supplier now shows its <strong>origin badge</strong> and <strong>catalog purity bar</strong>. <a href="/origin-coa-guide">How we label origin &amp; how to check a COA &rarr;</a></p>
-  </section>
+<!--/cms:suppliers.hero-->  </section>
 
   <div class="search-panel reveal" style="--reveal-delay:60ms;">
     <div class="search-line">
@@ -944,7 +944,7 @@ window.addEventListener('dp-members', (e) => {
 });
 </script>
 <script src="/site-guide-widget.js" defer></script>
-<script src="/member-sales.js" defer></script>
+<script src="/member-sales.js?v=2" defer></script>
 <script src="/site-motion.js?v=2" defer></script>
 <script src="/ga-consent.js" defer></script>
 </body>

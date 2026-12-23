@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const compounds: MetadataRoute.Sitemap = getAllCompoundSlugs().map((slug) => ({
+  const compounds: MetadataRoute.Sitemap = (await getAllCompoundSlugs()).map((slug) => ({
     url: `${DEFAULT_SITE_URL}/peptides/${slug}`,
     changeFrequency: "daily",
     priority: 0.6,

@@ -1613,7 +1613,7 @@
 
   <header class="mast bc-sticky-nav">
     <div class="bc-announce">
-      <span><strong>Independent Vendor Comparison</strong> &middot; Research-use-only peptide prices checked daily</span>
+      <span><!--cms:strip.home--><strong>Independent Vendor Comparison</strong> &middot; Research-use-only peptide prices checked daily<!--/cms:strip.home--></span>
       <span class="bc-date" id="today"></span>
     </div>
 
@@ -1705,8 +1705,8 @@
           <p class="dp-kicker">Daily Live Price Index</p>
           <span class="dp-kicker-gold">Research Use Only</span>
         </div>
-        <h2 id="heroTitle">Compare research peptide prices <em>without the noise.</em></h2>
-        <p class="dp-lede">Like-for-like vial &amp; nasal sizes, daily vendor price checks, and verified discount codes in one clean index.</p>
+        <h2 id="heroTitle"><!--cms:home.hero-title-->Compare research peptide prices <em>without the noise.</em><!--/cms:home.hero-title--></h2>
+        <p class="dp-lede"><!--cms:home.hero-lede-->Like-for-like vial &amp; nasal sizes, daily vendor price checks, and verified discount codes in one clean index.<!--/cms:home.hero-lede--></p>
         <div class="dp-hero-actions">
           <button type="button" class="dp-btn dp-btn-primary" onclick="startComparing()">Start Comparing &rarr;</button>
           <a class="dp-btn dp-btn-ghost" href="about.html">How the data is checked</a>
@@ -1907,21 +1907,21 @@
   </div>
 
   <footer id="disclosures">
-    <p><strong>Codes and affiliate links —</strong> codes here (like <strong>DISCOUNT</strong>) give you a discount and tell the vendor you came from this site. Codes and vendor links may earn this site a commission, at no extra cost to you. Codes are optional. Listing a vendor doesn't endorse a product's safety, legality or efficacy.</p>
+<!--cms:home.disclosures-->    <p><strong>Codes and affiliate links —</strong> codes here (like <strong>DISCOUNT</strong>) give you a discount and tell the vendor you came from this site. Codes and vendor links may earn this site a commission, at no extra cost to you. Codes are optional. Listing a vendor doesn't endorse a product's safety, legality or efficacy.</p>
     <p><strong>Research use only —</strong> products are sold by third-party vendors for laboratory research only. Not for human or animal consumption. Nothing here is a recommendation, dosing protocol or endorsement of use.</p>
     <p><strong>Not medical advice —</strong> prices and notes are for research reference only. Most peptides listed are not FDA-approved, and evidence varies by compound.</p>
     <p>Prices are checked against each vendor's own site. Listings tagged "&#9679; LIVE" are re-read from the vendor's product page every day.</p>
-    <p class="dp-foot-links"><a href="/privacy">Privacy</a> &middot; <a href="/privacy#your-choice" data-dp-cookie-settings>Cookie settings</a> &middot; <a href="https://discountspeptides.substack.com" target="_blank" rel="noopener">Newsletter</a> &middot; <a href="https://www.reddit.com/user/discounts_peptides/" target="_blank" rel="noopener">Reddit</a></p>
+<!--/cms:home.disclosures-->    <p class="dp-foot-links"><a href="/privacy">Privacy</a> &middot; <a href="/privacy#your-choice" data-dp-cookie-settings>Cookie settings</a> &middot; <a href="https://discountspeptides.substack.com" target="_blank" rel="noopener">Newsletter</a> &middot; <a href="https://www.reddit.com/user/discounts_peptides/" target="_blank" rel="noopener">Reddit</a></p>
   </footer>
 
   <div class="contact-block reveal">
-    <h3>Contact us</h3>
+<!--cms:contact.home-intro-->    <h3>Contact us</h3>
     <p>You spot a missing vendor, a wrong price, or concerns on the site? Corrections are valued and accepted, and taken into action.</p>
-    <a class="contact-email" href="mailto:discountspeptides@gmail.com">
+<!--/cms:contact.home-intro-->    <a class="contact-email" href="mailto:discountspeptides@gmail.com" data-cms-email>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      discountspeptides@gmail.com
+      <!--cms:contact.email-->discountspeptides@gmail.com<!--/cms:contact.email-->
     </a>
-    <p class="contact-sub">Vendors — for enquiries about corrections or listing your entry, contact this email. Please make sure the vendor code is "DISCOUNT"</p>
+    <p class="contact-sub"><!--cms:contact.vendor-note-->Vendors — for enquiries about corrections or listing your entry, contact this email. Please make sure the vendor code is "DISCOUNT"<!--/cms:contact.vendor-note--></p>
   </div>
 
 </div>
@@ -1964,8 +1964,11 @@ function copyCode(btn){
 }
 
 function resolveVendorLink(vendorName, item){
-  const cfg = VENDOR_CONFIG[vendorName];
-  if (!cfg) return { url: null, state: 'unknown', promoCode: null };
+  const vendorCfg = VENDOR_CONFIG[vendorName];
+  if (!vendorCfg) return { url: null, state: 'unknown', promoCode: null };
+  // A code set on this one offer in the admin (item.codes) replaces the vendor's usual code here.
+  const offerCode = item && item.codes && item.codes[vendorName];
+  const cfg = offerCode ? Object.assign({}, vendorCfg, { promo_code: offerCode }) : vendorCfg;
 
   const productUrl = (item.vendor_product_urls && item.vendor_product_urls[vendorName]) || null;
 
@@ -2840,7 +2843,8 @@ document.getElementById('excludedCategories').innerHTML = categoryOrder
 // Affiliate Team email to discountspeptides@gmail.com, subject "Black Friday
 // at Ares: dates, offer and your code", 2026-11-20 17:06Z (the order is still
 // credited; commission is paid on the order total after the discount).
-const SALE_VENDORS = new Set(['American Peptides', 'Peptide Titans', 'True Peptides', 'Veratis Bio', 'Ride the Tide Peptides', 'Midwest Peptide', 'Orbitrex Peptide', 'Voltera Sciences', 'Helion Research', 'Ares Research']);
+// With the CMS on, the list comes from each vendor's "Allow sales" switch (window.DP_CMS).
+const SALE_VENDORS = new Set((window.DP_CMS && window.DP_CMS.saleVendors) || ['American Peptides', 'Peptide Titans', 'True Peptides', 'Veratis Bio', 'Ride the Tide Peptides', 'Midwest Peptide', 'Orbitrex Peptide', 'Voltera Sciences', 'Helion Research', 'Ares Research']);
 function recomputeLowest(item){
   // USD prices only (non-USD vendors never count as the lowest).
   item.lowest = usdLowest(item.prices);
@@ -3075,6 +3079,12 @@ function applyLiveOverlay(results){
 }
 
 async function loadLivePrices(){
+  // Supabase-served pages already carry the checked prices (offers.is_live /
+  // last_checked_at), so the static live_prices.json snapshot must not overwrite them.
+  if (window.DP_CMS && window.DP_CMS.source === 'supabase'){
+    if (window.DP_CMS.lastChecked) showLastChecked(window.DP_CMS.lastChecked);
+    return;
+  }
   try {
     const resp = await fetch(LIVE_PRICES_URL, { cache: 'no-store' });
     if (!resp.ok) return;
@@ -3660,8 +3670,8 @@ updateHeroStats();
   // itself is missing, list what the live check actually priced.
   var cfgReady = cfg ? Promise.resolve() : fetch('/vendor_config.json', { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j) cfg = j; }).catch(function(){});
-  cfgReady.then(function(){ return fetch('/data/live_prices.json', { cache: 'no-store' }); })
-    .then(function(r){ return r.ok ? r.json() : null; }).then(function(live){
+  cfgReady.then(function(){ return (window.DP_CMS && window.DP_CMS.source === 'supabase') ? null : fetch('/data/live_prices.json', { cache: 'no-store' }); })
+    .then(function(r){ return r && r.ok ? r.json() : null; }).then(function(live){
     if (!live || !live.results){ draw(); return; }
     var haveBaseline = Object.keys(items).length > 0;
     Object.keys(live.results).forEach(function(vendor){
@@ -3687,7 +3697,7 @@ updateHeroStats();
 })();
 </script>
 <script src="/site-guide-widget.js" defer></script>
-<script src="/member-sales.js" defer></script>
+<script src="/member-sales.js?v=2" defer></script>
 <script src="/site-motion.js?v=2" defer></script>
 <script src="/ga-consent.js" defer></script>
 </body>

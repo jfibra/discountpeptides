@@ -10,21 +10,27 @@ export interface ExtractedPage {
 
 const pageCache = new Map<string, ExtractedPage>();
 
-let sharedPrelude: { script: string; styles: string } | null = null;
+let sharedPrelude: { data: string; script: string; styles: string } | null = null;
+
+/** The built-in vendor audit (data/vendor_audit.json): `_meta` plus `vendors`. */
+export function getJsonAudit(): { _meta: Record<string, unknown>; vendors: Record<string, unknown> } {
+  return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "vendor_audit.json"), "utf8"));
+}
 
 /**
  * Purity, Origin & COA module shared by every legacy page: the 68-vendor audit
- * (data/vendor_audit.json) plus templates/shared/purity-origin.{js,css}. The
- * script runs before the page's own inline scripts, so window.DPPO is ready
- * when the price rows first render.
+ * plus templates/shared/purity-origin.{js,css}. These scripts run before the
+ * page's own inline scripts, so window.DPPO is ready when the price rows first
+ * render. inlineScripts[0] is always the data line (window.DP_AUDIT = ...), so
+ * lib/cms/render.ts can swap in the Supabase version.
  */
 function getSharedPrelude() {
   if (sharedPrelude) return sharedPrelude;
-  const audit = fs.readFileSync(path.join(process.cwd(), "data", "vendor_audit.json"), "utf8");
   const js = fs.readFileSync(path.join(process.cwd(), "templates", "shared", "purity-origin.js"), "utf8");
   const css = fs.readFileSync(path.join(process.cwd(), "templates", "shared", "purity-origin.css"), "utf8");
   sharedPrelude = {
-    script: `window.DP_AUDIT = ${JSON.stringify(JSON.parse(audit))};\n${js}`,
+    data: `window.DP_AUDIT = ${JSON.stringify(getJsonAudit())};`,
+    script: js,
     styles: css,
   };
   return sharedPrelude;
@@ -81,7 +87,7 @@ export function extractLegacyPage(templateName: string): ExtractedPage {
   const extracted: ExtractedPage = {
     styles: `${styles}\n${prelude.styles}`,
     bodyHtml: body.trim(),
-    inlineScripts: [prelude.script, ...inlineScripts],
+    inlineScripts: [prelude.data, prelude.script, ...inlineScripts],
     externalScripts,
   };
   pageCache.set(templateName, extracted);
