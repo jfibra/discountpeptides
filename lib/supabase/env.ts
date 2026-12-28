@@ -40,19 +40,34 @@ export function supabasePublicConfigured(): boolean {
  * a short guessable value such as "/admin" turns the admin off instead.
  */
 export function adminSegment(): string | null {
-  let raw = String(process.env.ADMIN_PATH || "").trim();
+  const value = String(process.env.ADMIN_PATH || "");
+  if (!value.trim()) return null;
+  // Quotes pasted along with the value are ignored.
+  let raw = value.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
   // A full address ("https://site/studio-x7k2q9") works too: only its path is used.
   if (/^https?:\/\//i.test(raw)) {
     try {
       raw = new URL(raw).pathname;
     } catch {
-      return null;
+      return unusable("it starts with http but isn't a valid URL");
     }
   }
   raw = raw.replace(/^\/+|\/+$/g, "");
-  if (!/^[A-Za-z0-9_-]{8,64}$/.test(raw)) return null;
-  if (raw === ADMIN_INTERNAL.slice(1)) return null;
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(raw)) {
+    return unusable(`its path must be 8–64 letters, digits, "-" or "_" with no other slashes (got ${raw.length} characters)`);
+  }
+  if (raw === ADMIN_INTERNAL.slice(1)) return unusable("it can't be the internal route name");
   return raw;
+}
+
+let warned = false;
+/** Says once in the server log why a set ADMIN_PATH was ignored (never the value itself). */
+function unusable(reason: string): null {
+  if (!warned && typeof window === "undefined") {
+    warned = true;
+    console.warn(`[admin] ADMIN_PATH is set but ignored, so the admin is off: ${reason}.`);
+  }
+  return null;
 }
 
 /** Public base of the admin, e.g. "/studio-x7k2q9". */
